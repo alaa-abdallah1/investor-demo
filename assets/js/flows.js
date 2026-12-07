@@ -3,7 +3,7 @@
    customers and payment methods, sells through links and invoices, gets paid, pays suppliers, grows and integrates.
    shot: the screenshot id in shots/ (see shots/manifest.js); app: which product the screen belongs to;
    name: the flow title; tab: an optional shorter label for the tab bar; title/text/point: the caption; chip: a short label for the step rail (defaults to title).
-   hs: [x, y, w, h] in % overrides the captured highlight; hs: false hides it. */
+   hs: [x, y, w, h] in % overrides the captured highlight (the element's own edges; the ring is drawn just outside); hs: false hides it. */
 window.FLOWS = [
   {
     id: 'onboarding',
@@ -337,7 +337,7 @@ window.FLOWS = [
         title: { en: 'A branded checkout' },
         text: { en: 'The link opens in Nile Roastery’s colours: the order on the left, the ways to pay on the right. No app, no account.' },
         point: { en: 'The merchant’s brand, Payiano’s security.' },
-        hs: [6.8, 9.9, 27.8, 28.2] },
+        hs: [6.94, 10.15, 27.59, 27.78] },
       { shot: 'pay/d-cash', app: 'pay', chip: { en: 'Cash' },
         title: { en: 'Pay in cash, online' },
         text: { en: 'Sara picks Cash and sees the outlet networks she can pay at: Fawry, OPay, Damen, Basata and Al Ahly Momken.' },
@@ -362,7 +362,7 @@ window.FLOWS = [
         title: { en: 'Sara pays at the outlet' },
         text: { en: 'The checkout confirms it: payment received, amount, Fawry, the reference, the transaction number and the time.' },
         point: { en: 'The customer gets an instant, clear receipt.' },
-        hs: [35.6, 9.2, 57.4, 30.4] },
+        hs: [34.54, 7.78, 58.47, 31.85] },
       { shot: 'tx/after', app: 'portal', chip: { en: 'After' },
         title: { en: 'After: the payment Succeeded' },
         text: { en: 'The same transaction now reads Succeeded, with the time it succeeded and the date the money becomes available, plus its refund summary.' },
@@ -403,7 +403,7 @@ window.FLOWS = [
         title: { en: 'Payment received' },
         text: { en: 'Once paid, the phone shows the confirmation: amount, method, reference and time.' },
         point: { en: 'The same payment appears in the portal at once.' },
-        hs: [3, 30.5, 94, 24] }
+        hs: [2.99, 30.49, 94.02, 24.01] }
     ]
   },
 
@@ -486,7 +486,7 @@ window.FLOWS = [
         title: { en: 'How much can be refunded, and how' },
         text: { en: 'Each payment keeps a refund summary: refundable, refunded and pending amounts. Card payments go back to the card; cash payments are refunded through a secure claim link the customer opens.' },
         point: { en: 'A refund can never exceed what was paid.' },
-        hs: [18.19, 72.37, 53.19, 21.63] },
+        hs: [17.82, 72.77, 53.56, 20.84] },
       { shot: 'transactions/refund-menu', app: 'portal', chip: { en: 'Refund' },
         title: { en: 'Refunds from the payment' },
         text: { en: 'The Refund action sits on the payment. A refund needs the refund permission and an authenticator-app check, every time.' },
@@ -691,7 +691,7 @@ window.FLOWS = [
         title: { en: 'A complete API reference' },
         text: { en: 'Each endpoint, such as Create Payment Link, explains its options, permissions, errors and the webhook events it triggers, with sandbox and live addresses.' },
         point: { en: 'What merchants click in the portal, developers call by API.' },
-        hs: [19, 69.5, 79, 8] },
+        hs: [18.98, 69.65, 78.98, 7.75] },
       { shot: 'developers/apps-create', app: 'portal', chip: { en: 'API app' },
         title: { en: 'Create an API app' },
         text: { en: 'An app for the web shop with exactly the permissions it needs and the address customers return to.' },

@@ -277,7 +277,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 }
 
 /* Hotspot: spotlight + pulse on the element being "clicked" */
-/* The box itself draws nothing: the ring sits 6px outside it and its glow only spreads outward
+/* The box itself draws nothing: the ring sits just outside it and its glow only spreads outward
    (an outer box-shadow is never painted inside its box), so everything inside the highlight stays fully clear. */
 .hotspot {
   position: absolute;
@@ -294,7 +294,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .hotspot::before,
 .hotspot::after {
   content: "";
-  position: absolute; inset: -6px;
+  position: absolute; inset: -5px;
   border: 2px solid var(--green-bright);
   border-radius: 12px;
   pointer-events: none;
@@ -303,8 +303,8 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .hotspot::after { animation: pulse 1.8s ease-out infinite; }
 /* The ring grows by a fixed distance, not a scale, so a wide table-row highlight pulses as tightly as a button */
 @keyframes pulse {
-  0% { opacity: .9; inset: -6px; }
-  100% { opacity: 0; inset: -16px; border-radius: 18px; }
+  0% { opacity: .9; inset: -5px; }
+  100% { opacity: 0; inset: -15px; border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hotspot::after { animation: none; }
