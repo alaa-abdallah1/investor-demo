@@ -11,7 +11,7 @@
       nextFlow: 'Next: ', overview: 'Overview', steps: 'steps',
       keys: '← → or clicker to move · F full screen · Esc exit',
       foot: 'Payiano product walkthrough · screens show demo data',
-      go: 'Press <b>→</b> or the clicker to start', lang: 'العربية'
+      go: 'Press <b>→</b> or the clicker to start', again: 'Press <b>→</b> to start again from the beginning', lang: 'العربية'
     },
     ar: {
       fullscreen: 'ملء الشاشة', next: 'التالي', start: 'ابدأ الجولة', restart: 'العودة إلى البداية',
@@ -105,6 +105,7 @@
       b.innerHTML = '<span class="tab__n">' + (i + 1) + '</span><span></span>';
       b.lastChild.textContent = tr(f.name);
       b.addEventListener('click', function () { go(i, 0); });
+      if (f.summary) b.hidden = true; // reached with Next after the last flow; keeps the tab bar to the eleven flows
       nav.appendChild(b);
     });
     var on = nav.children[state.flow];
@@ -132,11 +133,15 @@
   function renderIntro() {
     var f = flow();
     var it = f.intro || {};
+    // A summary card lists the flows it recaps; every other intro lists its own steps.
+    var items = f.summary
+      ? FLOWS.filter(function (x) { return x !== f; }).map(function (x) { return tr(x.name); })
+      : f.steps.map(function (s) { return tr(s.chip || s.title); });
     var html = '<div class="intro__kicker">' + esc(tr(it.kicker) || (ui('overview') + ' · ' + f.steps.length + ' ' + ui('steps'))) + '</div>' +
       '<h1 class="intro__title">' + esc(tr(it.title) || tr(f.name)) + '</h1>' +
-      '<p class="intro__lead">' + esc(tr(it.lead)) + '</p><ol class="intro__steps">' +
-      f.steps.map(function (s) { return '<li>' + esc(tr(s.chip || s.title)) + '</li>'; }).join('') +
-      '</ol><p class="intro__go">' + ui('go') + '</p>';
+      '<p class="intro__lead">' + esc(tr(it.lead)) + '</p><ol class="intro__steps' + (items.length > 8 ? ' intro__steps--many' : '') + '">' +
+      items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+      '</ol><p class="intro__go">' + ui(f.summary ? 'again' : 'go') + '</p>';
     $('intro').innerHTML = html;
   }
 
@@ -168,7 +173,7 @@
     if (last) label = state.flow < FLOWS.length - 1 ? ui('nextFlow') + tr(FLOWS[state.flow + 1].name) : ui('restart');
     $('nextLabel').textContent = label;
     $('prevBtn').disabled = state.flow === 0 && state.step === 0;
-    $('progressBar').style.width = (state.step / (stepCount() - 1) * 100) + '%';
+    $('progressBar').style.width = (stepCount() > 1 ? state.step / (stepCount() - 1) * 100 : 100) + '%';
   }
 
   function renderScreen() {
@@ -360,4 +365,18 @@
   if (!FLOWS.length) { document.body.insertAdjacentHTML('beforeend', '<p style="padding:2em">No flows defined.</p>'); return; }
   fromHash();
   render();
+
+  // After the first screen is up, fetch every remaining screen one at a time, so the whole walkthrough survives a flaky connection.
+  setTimeout(function preloadAll() {
+    var all = [];
+    FLOWS.forEach(function (f) { f.steps.forEach(function (s) { all.push(resolveShot(s).src); }); });
+    var i = 0;
+    (function nextImage() {
+      while (i < all.length && preloaded[all[i]]) i++;
+      if (i >= all.length) return;
+      var im = new Image(); preloaded[all[i]] = im;
+      im.onload = im.onerror = function () { setTimeout(nextImage, 40); };
+      im.src = all[i++];
+    })();
+  }, 3000);
 })();

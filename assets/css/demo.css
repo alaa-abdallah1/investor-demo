@@ -343,7 +343,17 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   background: rgba(255, 255, 255, .1);
   font-size: 13px; font-weight: 700;
 }
+.intro__steps--many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .intro__go { margin-top: 26px; font-size: 14px; color: var(--on-stage-muted); }
+/* Short laptop screens: tighten the intro card so the longest flow still fits above the step rail */
+@media (max-height: 820px) {
+  .intro__title { margin: 6px 0 8px; font-size: clamp(26px, 3.3vw, 44px); }
+  .intro__lead { margin-bottom: 16px; font-size: 16px; }
+  .intro__steps { gap: 2px 24px; }
+  .intro__steps li { padding: 7px 0; font-size: 14px; }
+  .intro__steps li::before { width: 24px; height: 24px; font-size: 12px; }
+  .intro__go { margin-top: 14px; }
+}
 .intro__go b { color: #fff; }
 
 /* ---------- Story panel ---------- */

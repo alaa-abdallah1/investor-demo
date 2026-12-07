@@ -714,5 +714,18 @@ window.FLOWS = [
         point: { en: 'From sign-up to daily operations, one platform runs the business.' }
       }
     ]
+  },
+
+  {
+    id: 'summary',
+    name: { en: 'Summary' },
+    summary: true,
+    intro: {
+      kicker: { en: 'In one platform' },
+      title: { en: 'From sign-up to payout, one platform' },
+      lead: { en: 'Nile Roastery signed up on its own, branded its checkout, sold through links and invoices, collected card, wallet and cash payments, followed every pound in a double-entry ledger, paid its supplier and connected its online shop. All of it on Payiano.' },
+      point: { en: 'Merchants, their customers and their developers all work on the same platform.' }
+    },
+    steps: []
   }
 ];
