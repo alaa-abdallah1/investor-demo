@@ -34,7 +34,7 @@
   var root = document.documentElement;
   var player = $('player'), stage = $('stage'), frame = $('frame'), screen = $('screen');
   var shots = [$('shotA'), $('shotB')], front = 0, loadToken = 0;
-  var hotspot = $('hotspot');
+  var hotspot = $('hotspot'), page = $('page');
 
   var state = {
     flow: 0,
@@ -77,19 +77,19 @@
     var step = current();
     if (!step) return;
     var r = resolveShot(step);
-    var w = r.meta.w || (deviceOf(step, r.meta) === 'mobile' ? 390 : 1440);
-    var h = r.meta.h || (deviceOf(step, r.meta) === 'mobile' ? 844 : 900);
     var mobile = deviceOf(step, r.meta) === 'mobile';
     var cs = getComputedStyle(stage);
     var availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    var extraW = mobile ? 22 : 0, extraH = mobile ? 22 : 36;
-    var ratio = w / h;
-    var sw = availW - extraW, sh = sw / ratio;
-    if (sh > availH - extraH) { sh = availH - extraH; sw = sh * ratio; }
-    sw = Math.max(sw, 120); sh = Math.max(sh, 120);
-    frame.style.width = Math.round(sw + extraW) + 'px';
-    frame.style.height = Math.round(sh + extraH) + 'px';
+    // One fixed window for every step: a 16:10 browser (plus its 36px bar). Phones take the same height, centred,
+    // so nothing moves while presenting; taller captures scroll inside the window.
+    var chrome = 36, ratio = 1440 / 900;
+    var fw = availW, fh = fw / ratio + chrome;
+    if (fh > availH) { fh = availH; fw = (fh - chrome) * ratio; }
+    fw = Math.max(fw, 160); fh = Math.max(fh, 120);
+    if (mobile) { var bezel = 22; fw = (fh - bezel) * 390 / 844 + bezel; }
+    frame.style.width = Math.round(fw) + 'px';
+    frame.style.height = Math.round(fh) + 'px';
   }
 
   // ---------- render ----------
@@ -183,15 +183,20 @@
 
     var token = ++loadToken;
     var back = shots[1 - front];
+    var sameImage = shots[front].getAttribute('src') === r.src;
     var swap = function () {
       if (token !== loadToken) return;
-      back.classList.add('is-on');
-      shots[front].classList.remove('is-on');
-      front = 1 - front;
+      if (!sameImage) {
+        back.classList.add('is-on');
+        shots[front].classList.remove('is-on');
+        front = 1 - front;
+        screen.scrollTop = 0;
+      }
       placeHotspot(step, r);
+      glide(step, r, token, sameImage);
     };
     back.alt = tr(step.title);
-    if (back.getAttribute('src') === r.src && back.complete) { swap(); }
+    if (sameImage || (back.getAttribute('src') === r.src && back.complete)) { swap(); }
     else {
       back.onload = swap;
       back.onerror = function () { if (token === loadToken) { back.alt = 'Missing screenshot: ' + r.src; swap(); } };
@@ -208,6 +213,24 @@
     hotspot.style.height = hs[3] + '%';
     hotspot.classList.toggle('no-dim', step.dim === false);
     hotspot.classList.add('is-on');
+  }
+
+  // Scroll the page so the step's action sits in view: a short pause on the top of a new page, then a smooth glide.
+  function glide(step, r, token, sameImage) {
+    var hs = step.hs || (r.v && r.v.hs);
+    var pageH = page.offsetHeight, viewH = screen.clientHeight;
+    if (pageH <= viewH + 4) return;
+    var target = 0;
+    if (typeof step.scroll === 'number') target = step.scroll / 100 * pageH;
+    else if (hs && step.hs !== false) {
+      var top = hs[1] / 100 * pageH, bottom = (hs[1] + hs[3]) / 100 * pageH;
+      if (bottom > viewH * 0.92) target = Math.min(top - viewH * 0.38, bottom - viewH * 0.75);
+    }
+    target = Math.max(0, Math.min(target, pageH - viewH));
+    setTimeout(function () {
+      if (token !== loadToken) return;
+      screen.scrollTo({ top: target, behavior: 'smooth' });
+    }, sameImage ? 0 : 650);
   }
 
   function renderChrome() {
