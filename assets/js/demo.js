@@ -103,9 +103,9 @@
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', i === state.flow ? 'true' : 'false');
       b.innerHTML = '<span class="tab__n">' + (i + 1) + '</span><span></span>';
-      b.lastChild.textContent = tr(f.name);
+      b.lastChild.textContent = tr(f.tab || f.name);
       b.addEventListener('click', function () { go(i, 0); });
-      if (f.summary) b.hidden = true; // reached with Next after the last flow; keeps the tab bar to the eleven flows
+      if (f.summary) b.hidden = true; // reached with Next after the last flow; keeps the tab bar to the walkthrough flows
       nav.appendChild(b);
     });
     var on = nav.children[state.flow];

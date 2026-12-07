@@ -1,7 +1,8 @@
 /* The walkthrough content. Each flow is a tab; each step is one screen.
-   One continuous story: Nile Roastery, a Cairo coffee roaster, signs up, sells, gets paid and pays out on Payiano.
+   One continuous story: Nile Roastery, a Cairo coffee roaster, signs up, gets verified, sets up its team,
+   customers and payment methods, sells through links and invoices, gets paid, pays suppliers, grows and integrates.
    shot: the screenshot id in shots/ (see shots/manifest.js); app: which product the screen belongs to;
-   title/text/point: the caption; chip: a short label for the step rail (defaults to title).
+   name: the flow title; tab: an optional shorter label for the tab bar; title/text/point: the caption; chip: a short label for the step rail (defaults to title).
    hs: [x, y, w, h] in % overrides the captured highlight; hs: false hides it. */
 window.FLOWS = [
   {
@@ -9,205 +10,316 @@ window.FLOWS = [
     name: { en: 'Onboarding' },
     intro: {
       kicker: { en: 'Flow 1 · Onboarding' },
-      title: { en: 'From sign-up to a business ready to get paid' },
-      lead: { en: 'Mona Adel runs Nile Roastery, a coffee roaster in Cairo. She signs up on her own, creates a workspace for the business and completes verification in the same portal. No paperwork, no sales call.' },
+      title: { en: 'From sign-up to a working business account' },
+      lead: { en: 'Mona Adel runs Nile Roastery, a coffee roaster in Cairo. She signs up on her own and creates a workspace for the business. No paperwork, no sales call.' },
       point: { en: 'Self-serve onboarding keeps the cost of acquiring a merchant low.' }
     },
     steps: [
-      {
-        shot: 'onboarding/register', app: 'portal',
-        chip: { en: 'Sign up' },
+      { shot: 'onboarding/register', app: 'portal', chip: { en: 'Sign up' },
         title: { en: 'Sign up in one screen' },
         text: { en: 'Name, email, an Egyptian mobile number and a password. That is all it takes to open an account.' },
-        point: { en: 'Self-serve sign-up keeps the cost of acquiring a merchant low.' }
-      },
-      {
-        shot: 'onboarding/login', app: 'portal',
-        chip: { en: 'Sign in' },
+        point: { en: 'Self-serve sign-up keeps acquisition cheap.' } },
+      { shot: 'onboarding/login', app: 'portal', chip: { en: 'Sign in' },
         title: { en: 'Sign in securely' },
         text: { en: 'Email and password, with two-factor authentication, trusted devices and session control for every user.' },
-        point: { en: 'Account security is built in from the first screen.' }
-      },
-      {
-        shot: 'onboarding/workspaces', app: 'portal',
-        chip: { en: 'Workspaces' },
+        point: { en: 'Account security is built in from the first screen.' } },
+      { shot: 'onboarding/workspaces', app: 'portal', chip: { en: 'Workspaces' },
         title: { en: 'One login, many businesses' },
         text: { en: 'Every workspace the user owns or belongs to is listed here, with one button to create another. Each workspace is a separate business with its own team, money and settings.' },
-        point: { en: 'Agencies, groups and franchise owners run every brand from one account.' }
-      },
-      {
-        shot: 'onboarding/workspace-type', app: 'portal',
-        chip: { en: 'Business type' },
+        point: { en: 'Groups, agencies and franchise owners run every brand from one account.' } },
+      { shot: 'onboarding/workspace-type', app: 'portal', chip: { en: 'Business type' },
         title: { en: 'Personal or business' },
         text: { en: 'Freelancers start with a personal workspace. Registered companies pick a business workspace, which unlocks team members, branding, developer tools and promotions.' },
-        point: { en: 'One product serves both the solo seller and the registered company.' }
-      },
-      {
-        shot: 'onboarding/workspace-details', app: 'portal',
-        chip: { en: 'Details' },
+        point: { en: 'One product serves the solo seller and the registered company.' } },
+      { shot: 'onboarding/workspace-details', app: 'portal', chip: { en: 'Details' },
         title: { en: 'Business details in a minute' },
-        text: { en: 'Legal name, country, time zone, industry and the name customers see on their statements. The workspace is created as soon as the form is sent.' },
-        point: { en: 'From sign-up to a working dashboard in minutes.' }
-      },
-      {
-        shot: 'onboarding/kyc-checklist', app: 'portal',
-        chip: { en: 'Verification' },
-        title: { en: 'A clear verification checklist' },
-        text: { en: 'The portal lists exactly which documents and details the business still owes, such as the commercial register, tax card and owners’ IDs, each with a direct link to provide it.' },
-        point: { en: 'Compliance is guided inside the product, not handled over email.' }
-      },
-      {
-        shot: 'onboarding/kyc-dossier', app: 'portal',
-        chip: { en: 'Submit' },
-        title: { en: 'Submit verification in one place' },
-        text: { en: 'One click starts the verification dossier. The merchant attaches the documents and submits it for review from the same place.' },
-        point: { en: 'Know-your-business checks run digitally from day one.' }
-      },
-      {
-        shot: 'onboarding/dashboard', app: 'portal',
-        chip: { en: 'Dashboard' },
+        text: { en: 'Legal name, country, time zone, industry and the name customers see on their statements. The workspace exists as soon as the form is sent.' },
+        point: { en: 'From sign-up to a working dashboard in minutes.' } },
+      { shot: 'onboarding/dashboard', app: 'portal', chip: { en: 'Dashboard' },
         title: { en: 'A live view of the business' },
-        text: { en: 'The dashboard shows whether the workspace can take payments and pay out, its balance, transactions, refunds, active payment links, new customers and payouts for any period.' },
-        point: { en: 'Everything a merchant needs to know, on one screen.' }
-      }
+        text: { en: 'The dashboard shows whether the workspace can take payments and pay out, its balance, transactions, refunds, active links, new customers and payouts for any period.' },
+        point: { en: 'Everything a merchant needs to know, on one screen.' } }
     ]
   },
 
   {
-    id: 'brand',
-    name: { en: 'Brand & team' },
+    id: 'verification',
+    name: { en: 'Verification' },
     intro: {
-      kicker: { en: 'Flow 2 · Brand & team' },
-      title: { en: 'Make it look like Nile Roastery, and bring the team in' },
-      lead: { en: 'Before selling, Mona gives the checkout the roastery’s own colours and slogan, connects a custom domain and invites her staff with exactly the access each role needs.' },
-      point: { en: 'Customers pay on a page that looks like the merchant, not like us.' }
+      kicker: { en: 'Flow 2 · Verification' },
+      title: { en: 'Know-your-business, guided inside the product' },
+      lead: { en: 'Before money can move, Payiano verifies the business. Mona sees exactly what is still needed and submits it from the same portal.' },
+      point: { en: 'Digital compliance from day one, without email back-and-forth.' }
     },
     steps: [
-      {
-        shot: 'brand/theme-edit', app: 'portal',
-        chip: { en: 'Theme' },
+      { shot: 'onboarding/kyc-checklist', app: 'portal', chip: { en: 'Checklist' },
+        title: { en: 'A clear verification checklist' },
+        text: { en: 'The portal lists every document and detail the business still owes, such as the commercial register, the tax card and the owners’ IDs, each with a direct link to provide it.' },
+        point: { en: 'Merchants never wonder what is missing.' } },
+      { shot: 'onboarding/kyc-dossier', app: 'portal', chip: { en: 'Dossier' },
+        title: { en: 'Submit the dossier in one place' },
+        text: { en: 'One click starts the verification dossier. Documents are attached and the dossier is submitted for review from the same screen.' },
+        point: { en: 'Know-your-business checks run digitally.' } },
+      { shot: 'onboarding/workspace-info', app: 'portal', chip: { en: 'Legal details' },
+        title: { en: 'Legal and business details' },
+        text: { en: 'The workspace’s legal name, structure, country and statement name are kept in one place and stay up to date.' },
+        point: { en: 'One record of the business for compliance and payouts.' } }
+    ]
+  },
+
+  {
+    id: 'team',
+    name: { en: 'Company & team' }, tab: { en: 'Team' },
+    intro: {
+      kicker: { en: 'Flow 3 · Company settings & team' },
+      title: { en: 'Make it look like Nile Roastery, and bring the team in' },
+      lead: { en: 'Mona gives the checkout the roastery’s colours, connects a custom domain, adds an Accountant role and invites her staff with exactly the access each job needs.' },
+      point: { en: 'Customers pay on a page that looks like the merchant, and every action is tied to a named person.' }
+    },
+    steps: [
+      { shot: 'brand/theme-edit', app: 'portal', chip: { en: 'Theme' },
         title: { en: 'Brand colours and slogan' },
-        text: { en: 'The brand theme sets the colours, logo and slogan that every customer-facing page uses: checkouts, invoices and receipts.' },
-        point: { en: 'White-label checkout without a line of code.' }
-      },
-      {
-        shot: 'brand/theme', app: 'portal',
-        chip: { en: 'Theme saved' },
+        text: { en: 'The brand theme sets the colours, logo and slogan used on every customer-facing page: checkouts, invoices and receipts.' },
+        point: { en: 'White-label checkout without a line of code.' } },
+      { shot: 'brand/theme', app: 'portal', chip: { en: 'Theme saved' },
         title: { en: 'One theme, every page' },
         text: { en: 'Once saved, the theme applies at once. Nile Roastery’s brown and gold now frame its payment pages.' },
-        point: { en: 'Consistent branding builds trust at the moment of payment.' }
-      },
-      {
-        shot: 'brand/profile', app: 'portal',
-        chip: { en: 'Profile' },
+        point: { en: 'Consistent branding builds trust at the moment of payment.' } },
+      { shot: 'brand/profile', app: 'portal', chip: { en: 'Profile' },
         title: { en: 'The public brand profile' },
-        text: { en: 'The brand profile holds the name, contact details and links customers see, kept separate from the legal entity behind it.' },
-        point: { en: 'One legal business can present a clean public face.' }
-      },
-      {
-        shot: 'brand/domain-create', app: 'portal',
-        chip: { en: 'Domain' },
+        text: { en: 'The name, website, support contacts and social links customers see, kept separate from the legal entity behind them.' },
+        point: { en: 'A clean public face for one legal business.' } },
+      { shot: 'brand/domain-create', app: 'portal', chip: { en: 'Domain' },
         title: { en: 'Bring your own domain' },
-        text: { en: 'The merchant registers its own domain, go.nileroastery.com, so short links carry an address customers recognise.' },
-        point: { en: 'Custom domains raise conversion and cut phishing doubts.' }
-      },
-      {
-        shot: 'brand/domain-detail', app: 'portal',
-        chip: { en: 'Verify domain' },
+        text: { en: 'The merchant registers its own domain, go.nileroastery.com, so its links carry an address customers recognise.' },
+        point: { en: 'Custom domains raise conversion and cut phishing doubts.' } },
+      { shot: 'brand/domain-detail', app: 'portal', chip: { en: 'Verify domain' },
         title: { en: 'Guided DNS verification' },
         text: { en: 'The portal shows the exact DNS records to add and tracks the domain until it is verified.' },
-        point: { en: 'Self-serve setup, no support ticket needed.' }
-      },
-      {
-        shot: 'team/roles', app: 'portal',
-        chip: { en: 'Roles' },
-        title: { en: 'Roles for every job' },
-        text: { en: 'Next to the Owner role, Mona adds a Cashier role with 41 permissions: enough to take payments and serve customers, but not to move money out.' },
-        point: { en: 'Fine-grained permissions are what larger merchants ask for first.' }
-      },
-      {
-        shot: 'team/role-create', app: 'portal',
-        chip: { en: 'Custom role' },
-        title: { en: 'Build a custom role' },
-        text: { en: 'Permissions are grouped by area. For the Cashier, Mona ticks Payments and Clients and leaves payouts, staff and settings out.' },
-        point: { en: 'Least-privilege access, configured in a minute.' }
-      },
-      {
-        shot: 'team/invite', app: 'portal',
-        chip: { en: 'Invite' },
+        point: { en: 'Self-serve setup, no support ticket.' } },
+      { shot: 'role/list-before', app: 'portal', chip: { en: 'Roles' },
+        title: { en: 'Roles today: Owner and Cashier' },
+        text: { en: 'The workspace has an Owner and a Cashier role. Mona needs one more for the accountant who closes the books each month.' },
+        point: { en: 'Fine-grained roles are what larger merchants ask for first.' } },
+      { shot: 'role/create', app: 'portal', chip: { en: 'New role' },
+        title: { en: 'Create the Accountant role' },
+        text: { en: 'Permissions are grouped by area. For the Accountant, Mona ticks Ledger: balance, accounts, entries and statements, read-only.' },
+        point: { en: 'Least-privilege access, configured in a minute.' } },
+      { shot: 'role/detail', app: 'portal', chip: { en: 'Role created' },
+        title: { en: 'The role is live' },
+        text: { en: 'The Accountant role is active with its description and permission count.' },
+        point: { en: 'Every permission is explicit and auditable.' } },
+      { shot: 'role/edit', app: 'portal', chip: { en: 'Edit role' },
+        title: { en: 'Widen it when the job grows' },
+        text: { en: 'The accountant will now prepare supplier payments too, so Mona adds the Payouts group to the role.' },
+        point: { en: 'Access changes in seconds, for everyone who holds the role.' } },
+      { shot: 'role/updated', app: 'portal', chip: { en: 'Updated' },
+        title: { en: 'Ledger and payouts, nothing else' },
+        text: { en: 'The role now carries 13 permissions: the ledger plus beneficiaries and payouts. Still no access to customers, links or settings.' },
+        point: { en: 'Separation of duties, the way finance teams expect.' } },
+      { shot: 'role/list-after', app: 'portal', chip: { en: 'All roles' },
+        title: { en: 'Three roles, side by side' },
+        text: { en: 'Owner, Cashier and Accountant, each with its number of permissions and status.' },
+        point: { en: 'Team structure grows with the business.' } },
+      { shot: 'team/invite', app: 'portal', chip: { en: 'Invite' },
         title: { en: 'Invite a team member' },
         text: { en: 'An invitation goes by email with the chosen role. The new member joins with their own login.' },
-        point: { en: 'Every action is tied to a named person, never a shared password.' }
-      },
-      {
-        shot: 'team/members', app: 'portal',
-        chip: { en: 'Members' },
+        point: { en: 'No shared passwords, ever.' } },
+      { shot: 'team/members', app: 'portal', chip: { en: 'Members' },
         title: { en: 'The team at a glance' },
-        text: { en: 'Members, their roles and their status sit in one list the owner controls.' },
-        point: { en: 'Team management grows with the business.' }
-      }
+        text: { en: 'Members, their roles and their status, in one list the owner controls.' },
+        point: { en: 'Every action is traceable to a person.' } },
+      { shot: 'support/preferences', app: 'portal', chip: { en: 'Notifications' },
+        title: { en: 'Each person picks their alerts' },
+        text: { en: 'Every member chooses which events reach them, by email or in the portal.' },
+        point: { en: 'The right alerts for each role, and no noise.' } }
+    ]
+  },
+
+  {
+    id: 'customers',
+    name: { en: 'Customers' },
+    intro: {
+      kicker: { en: 'Flow 4 · Customers' },
+      title: { en: 'A customer book built into payments' },
+      lead: { en: 'Nile Roastery supplies cafés every month. Mona adds a new wholesale customer, Youssef Farid of Cairo Brew Bar, updates his record and groups customers with tags.' },
+      point: { en: 'Knowing who pays, and how often, turns a payment tool into a business tool.' }
+    },
+    steps: [
+      { shot: 'cust/list-before', app: 'portal', chip: { en: 'Customers' },
+        title: { en: 'The customer list today' },
+        text: { en: 'Every customer with contact details, reference, status and notes, searchable and exportable. Youssef is not here yet.' },
+        point: { en: 'A lightweight CRM, no extra tool.' } },
+      { shot: 'cust/create', app: 'portal', chip: { en: 'New customer' },
+        title: { en: 'Add a customer' },
+        text: { en: 'Name, email, phone, a reference and a note, plus type, country, tags and billing preferences when needed.' },
+        point: { en: 'Saved once, reused on every invoice and link.' } },
+      { shot: 'cust/detail', app: 'portal', chip: { en: 'Profile' },
+        title: { en: 'The customer profile' },
+        text: { en: 'Youssef’s record: contact details, reference CUST-1024 and a note on what he orders, with billing, tags and addresses below.' },
+        point: { en: 'Everything needed for follow-ups and credit decisions.' } },
+      { shot: 'cust/edit', app: 'portal', chip: { en: 'Edit' },
+        title: { en: 'Update the record' },
+        text: { en: 'Mona adds his delivery day and payment habit, changes the reference to the Maadi branch and tags him as a wholesale café.' },
+        point: { en: 'Customer data stays current without spreadsheets.' } },
+      { shot: 'cust/updated', app: 'portal', chip: { en: 'Updated' },
+        title: { en: 'The change, saved' },
+        text: { en: 'The profile now shows the new reference CUST-1024-MAADI, the longer note and the Wholesale cafes tag.' },
+        point: { en: 'One source of truth for the whole team.' } },
+      { shot: 'cust/list-after', app: 'portal', chip: { en: 'List after' },
+        title: { en: 'Youssef joins the list' },
+        text: { en: 'The new customer is at the top of the list, ready to be invoiced.' },
+        point: { en: 'From new contact to billable customer in a minute.' } },
+      { shot: 'tag/list-before', app: 'portal', chip: { en: 'Tags' },
+        title: { en: 'Customer tags today' },
+        text: { en: 'One tag so far: Wholesale cafes. Mona wants a second group for hotels and restaurants.' },
+        point: { en: 'Segmentation without a separate tool.' } },
+      { shot: 'tag/create', app: 'portal', chip: { en: 'New tag' },
+        title: { en: 'Create a tag' },
+        text: { en: 'A name, a reference and a description for the new group.' },
+        point: { en: 'Groups for filtering, reporting and campaigns.' } },
+      { shot: 'tag/detail', app: 'portal', chip: { en: 'Tag page' },
+        title: { en: 'The tag is ready' },
+        text: { en: '“Hotels and restaurants” is active and can be added to any customer.' },
+        point: { en: 'Simple to set up, useful every day.' } },
+      { shot: 'tag/edit', app: 'portal', chip: { en: 'Edit tag' },
+        title: { en: 'Refine the description' },
+        text: { en: 'Mona notes that this group is billed monthly on invoice.' },
+        point: { en: 'The team shares one definition of each group.' } },
+      { shot: 'tag/updated', app: 'portal', chip: { en: 'Updated' },
+        title: { en: 'Saved' },
+        text: { en: 'The tag shows its updated description.' },
+        point: { en: 'Every change is kept.' } },
+      { shot: 'tag/list-after', app: 'portal', chip: { en: 'List after' },
+        title: { en: 'Two groups of customers' },
+        text: { en: 'Wholesale cafes and Hotels and restaurants, side by side.' },
+        point: { en: 'Ready to filter customers and invoices by group.' } }
+    ]
+  },
+
+  {
+    id: 'methods',
+    name: { en: 'Payment methods' }, tab: { en: 'Methods' },
+    intro: {
+      kicker: { en: 'Flow 5 · Payment methods' },
+      title: { en: 'The merchant controls every way it gets paid' },
+      lead: { en: 'Cards, mobile wallets and cash at five outlet networks. Mona sees each method’s fees and settlement time, decides who pays the fee, and switches methods or networks on and off herself.' },
+      point: { en: 'Transparent pricing and self-serve control are why merchants switch to Payiano.' }
+    },
+    steps: [
+      { shot: 'pm/list-before', app: 'portal', chip: { en: 'Methods' },
+        title: { en: 'Three methods, all live' },
+        text: { en: 'Wallet, cash collection and card are enabled. For each one the merchant sees its status, who pays the fee and its currency. Today the merchant pays every fee.' },
+        point: { en: 'Every way Egyptians pay, in one account.' } },
+      { shot: 'pm/card-fees', app: 'portal', chip: { en: 'Card fees' },
+        title: { en: 'Card fees by brand' },
+        text: { en: 'Visa, Mastercard and Meeza, each with its flat fee and percentage. Payiano acquires cards on its own PCI DSS certified infrastructure.' },
+        point: { en: 'No hidden charges: the price list is in the product.' } },
+      { shot: 'pm/card-calc', app: 'portal', chip: { en: 'Fee calculator' },
+        title: { en: 'See the fee before you sell' },
+        text: { en: 'The fee calculator shows what a payment of EGP 1,250 costs and what the merchant receives, whether the merchant or the customer pays the fee. Settlement takes two business days.' },
+        point: { en: 'Merchants price their products knowing their margin.' } },
+      { shot: 'pm/wallet', app: 'portal', chip: { en: 'Wallet' },
+        title: { en: 'Let the customer pay the wallet fee' },
+        text: { en: 'On the wallet method, Mona changes the fee bearer from Payee to Payer, so customers who pay by wallet cover its fee.' },
+        point: { en: 'Each merchant decides how to share costs, method by method.' } },
+      { shot: 'pm/wallet-updated', app: 'portal', chip: { en: 'Saved' },
+        title: { en: 'Saved' },
+        text: { en: 'The wallet method now shows Payer as the fee bearer.' },
+        point: { en: 'Takes effect on the next payment.' } },
+      { shot: 'pm/list-after', app: 'portal', chip: { en: 'Methods after' },
+        title: { en: 'The change, at a glance' },
+        text: { en: 'In the list, Wallet now reads Payer while cash and card stay with the merchant.' },
+        point: { en: 'Clear control, clear result.' } },
+      { shot: 'pm/cash', app: 'portal', chip: { en: 'Cash networks' },
+        title: { en: 'Five cash networks' },
+        text: { en: 'Cash collection runs through Al Ahly Momken, Basata, Damen, Fawry and OPay. Each provider can be managed on its own.' },
+        point: { en: 'One integration, every major outlet network in Egypt.' } },
+      { shot: 'pm/fawry', app: 'portal', chip: { en: 'Fawry' },
+        title: { en: 'Fawry’s own fees and settlement' },
+        text: { en: 'Each provider has its price, fee calculator and settlement delay, here for Fawry.' },
+        point: { en: 'Full transparency, provider by provider.' } },
+      { shot: 'pm/basata-off', app: 'portal', chip: { en: 'Switch off' },
+        title: { en: 'Turn a network off' },
+        text: { en: 'Mona switches Basata off, for example while she reviews its outlets.' },
+        point: { en: 'The merchant decides where its customers can pay.' } },
+      { shot: 'pm/basata-updated', app: 'portal', chip: { en: 'Disabled' },
+        title: { en: 'Basata is disabled' },
+        text: { en: 'The provider page confirms it no longer takes payments.' },
+        point: { en: 'A change customers see on the next checkout.' } },
+      { shot: 'pm/cash-after', app: 'portal', chip: { en: 'Networks after' },
+        title: { en: 'Four networks live, one paused' },
+        text: { en: 'The cash method lists Basata as disabled; the other four keep taking payments. Switching it back on is the same one step.' },
+        point: { en: 'Self-serve control, no support ticket.' } }
     ]
   },
 
   {
     id: 'links',
-    name: { en: 'Payment links' },
+    name: { en: 'Payment links' }, tab: { en: 'Links' },
     intro: {
-      kicker: { en: 'Flow 3 · Payment links' },
+      kicker: { en: 'Flow 6 · Payment links' },
       title: { en: 'Sell anywhere with a link' },
-      lead: { en: 'Ramadan is coming. Mona creates a payment link for a gift box and shares it on Instagram and WhatsApp. No website, no developer.' },
+      lead: { en: 'Eid is coming. Mona creates a payment link for an Eid gift box and shares it on Instagram and WhatsApp. On the way she shows the four kinds of link and every option.' },
       point: { en: 'Payment links are how most small merchants in Egypt start selling online.' }
     },
     steps: [
-      {
-        shot: 'links/create-term', app: 'portal',
-        chip: { en: 'Amount type' },
-        title: { en: 'Choose how the customer pays' },
-        text: { en: 'A fixed price, an amount the customer chooses, a donation, or a total paid in instalments. The gift box is a fixed EGP 1,250 with unlimited uses.' },
-        point: { en: 'One tool covers shops, services, charities and deposits.' }
-      },
-      {
-        shot: 'links/create-details', app: 'portal',
-        chip: { en: 'Details' },
+      { shot: 'link/list-before', app: 'portal', chip: { en: 'Links' },
+        title: { en: 'The links Nile Roastery already has' },
+        text: { en: 'Every link with its status, payment term, amount collected, usage and reference. The Eid box is not here yet.' },
+        point: { en: 'A catalogue of products, with no website.' } },
+      { shot: 'link/types', app: 'portal', chip: { en: 'Four types' },
+        title: { en: 'Four kinds of payment link' },
+        text: { en: 'A fixed amount, an amount the payer sets, a donation, or partial payments toward a total.' },
+        point: { en: 'One tool for shops, services, charities and deposits.' } },
+      { shot: 'link/type-payer', app: 'portal', chip: { en: 'Payer sets' },
+        title: { en: 'Let the customer choose the amount' },
+        text: { en: 'For a gift card, the customer picks any amount between EGP 200 and EGP 5,000, with suggested amounts if wanted.' },
+        point: { en: 'Gift cards and tips without custom code.' } },
+      { shot: 'link/type-donation', app: 'portal', chip: { en: 'Donation' },
+        title: { en: 'Collect donations toward a goal' },
+        text: { en: 'A Ramadan meals campaign with a goal of EGP 50,000 and a minimum gift of EGP 50.' },
+        point: { en: 'Charities and community drives use the same product.' } },
+      { shot: 'link/type-partial', app: 'portal', chip: { en: 'Partial' },
+        title: { en: 'Get paid in parts' },
+        text: { en: 'A café’s opening order of EGP 32,750 paid in instalments of at least EGP 5,000. The link stays open until the total is collected.' },
+        point: { en: 'Big orders close faster when customers can split them.' } },
+      { shot: 'link/create-term', app: 'portal', chip: { en: 'Eid box' },
+        title: { en: 'The Eid gift box: a fixed price' },
+        text: { en: 'EGP 950, unlimited uses, and a title the customer sees.' },
+        point: { en: 'A product page in under a minute.' } },
+      { shot: 'link/create-details', app: 'portal', chip: { en: 'Details' },
         title: { en: 'Describe what is sold' },
-        text: { en: 'A reference (SKU-RAMADAN-BOX) for the merchant’s own records, and a description the customer reads before paying.' },
-        point: { en: 'A product page in under a minute.' }
-      },
-      {
-        shot: 'links/create-policy', app: 'portal',
-        chip: { en: 'Fees & methods' },
-        title: { en: 'Who pays the fee, which methods to offer' },
-        text: { en: 'The merchant decides whether it or the customer pays the fee, which payment methods the link offers and whether the total can be split.' },
-        point: { en: 'Merchants control their margins on every link.' }
-      },
-      {
-        shot: 'links/create-settings', app: 'portal',
-        chip: { en: 'Settings' },
-        title: { en: 'Coupons, addresses and fields' },
-        text: { en: 'Coupons, billing and shipping details, return addresses after payment, a due date or expiry, and custom fields and notes.' },
-        point: { en: 'Flexible enough for real businesses, simple by default.' }
-      },
-      {
-        shot: 'links/detail', app: 'portal',
-        chip: { en: 'Share' },
-        title: { en: 'Ready to share' },
-        text: { en: 'The link is live with its own short URL, and its page tracks every checkout and payment made through it.' },
-        point: { en: 'Share on social media, print the QR code at the counter.' }
-      },
-      {
-        shot: 'links/methods', app: 'portal',
-        chip: { en: 'Methods' },
-        title: { en: 'Every way Egyptians pay' },
-        text: { en: 'Card, mobile wallet and cash collection are switched on for the workspace, each with its fee bearer and currency, and every link can offer all three.' },
-        point: { en: 'Cash still dominates in Egypt; Payiano turns it into an online payment.' }
-      },
-      {
-        shot: 'links/list', app: 'portal',
-        chip: { en: 'All links' },
-        title: { en: 'All links in one list' },
-        text: { en: 'Every link with its status, amount and usage, ready to search, filter and export.' },
-        point: { en: 'Merchants manage their catalogue of links from one place.' }
-      }
+        text: { en: 'A reference, SKU-EID-BOX, for Mona’s own records and a description the customer reads before paying.' },
+        point: { en: 'Clear product information reduces disputes.' } },
+      { shot: 'link/policy-open', app: 'portal', chip: { en: 'Methods rule' },
+        title: { en: 'Choose which methods the link offers' },
+        text: { en: 'Every available method, only the chosen ones, or every method except some. The fee strategy decides who pays the fee on this link.' },
+        point: { en: 'Control margins and methods link by link.' } },
+      { shot: 'link/create-policy', app: 'portal', chip: { en: 'Policy' },
+        title: { en: 'Collection policy set' },
+        text: { en: 'The payee pays the fee, every method is offered, and split payments can be switched on.' },
+        point: { en: 'Sensible defaults, full control when needed.' } },
+      { shot: 'link/create-settings', app: 'portal', chip: { en: 'Settings' },
+        title: { en: 'Status, checkout options and dates' },
+        text: { en: 'Active or draft, the pay button’s wording, coupons, billing and shipping addresses, return addresses, a customer, a due date, an expiry and automatic reminders.' },
+        point: { en: 'Flexible enough for real businesses, simple by default.' } },
+      { shot: 'link/detail', app: 'portal', chip: { en: 'Created' },
+        title: { en: 'The link is live' },
+        text: { en: 'Its own short address, usage, payments taken and pay button, with tabs for every checkout and transaction made through it.' },
+        point: { en: 'Each link tracks its own sales.' } },
+      { shot: 'link/share', app: 'portal', chip: { en: 'Share' },
+        title: { en: 'Share it anywhere' },
+        text: { en: 'A QR code for the counter, and one tap to WhatsApp, Messenger, Telegram, Facebook, X, email or a text message.' },
+        point: { en: 'Selling starts wherever the customers already are.' } },
+      { shot: 'link/edit', app: 'portal', chip: { en: 'Edit' },
+        title: { en: 'Live links protect the price' },
+        text: { en: 'Once a link is active, its price and terms are locked to protect customers who already paid. Only its payment methods can change.' },
+        point: { en: 'Integrity by design: no surprise changes to a live price.' } },
+      { shot: 'link/list-after', app: 'portal', chip: { en: 'List after' },
+        title: { en: 'The Eid box joins the catalogue' },
+        text: { en: 'The new link is at the top of the list, active and ready for its first customer.' },
+        point: { en: 'From idea to a shareable product in minutes.' } }
     ]
   },
 
@@ -215,76 +327,83 @@ window.FLOWS = [
     id: 'checkout',
     name: { en: 'Checkout' },
     intro: {
-      kicker: { en: 'Flow 4 · Customer checkout' },
-      title: { en: 'The customer pays in seconds, on their phone' },
-      lead: { en: 'Sara sees the gift box on Instagram and taps the link. She has no card, so she pays in cash at a Fawry outlet near her home. This is the customer’s side of Payiano.' },
-      point: { en: 'A fast, branded, mobile-first checkout is where payments are won or lost.' }
+      kicker: { en: 'Flow 7 · Customer checkout' },
+      title: { en: 'The customer pays, and the merchant sees it happen' },
+      lead: { en: 'Sara sees the Eid box on Instagram and opens the link on her laptop. She has no card, so she pays in cash at Fawry. We follow the same payment in the portal before and after she pays, then see the same checkout on a phone.' },
+      point: { en: 'A fast, branded checkout is where payments are won or lost.' }
     },
     steps: [
-      {
-        shot: 'pay/link', app: 'pay',
-        chip: { en: 'Open link' },
+      { shot: 'pay/d-open', app: 'pay', chip: { en: 'Open link' },
         title: { en: 'A branded checkout' },
-        text: { en: 'The link opens a mobile checkout in Nile Roastery’s colours with the total up front.' },
-        point: { en: 'No app to install and no account to create.' }
-      },
-      {
-        shot: 'pay/summary', app: 'pay',
-        chip: { en: 'Order' },
+        text: { en: 'The link opens in Nile Roastery’s colours: the order on the left, the ways to pay on the right. No app, no account.' },
+        point: { en: 'The merchant’s brand, Payiano’s security.' },
+        hs: [6.8, 9.9, 27.8, 28.2] },
+      { shot: 'pay/d-cash', app: 'pay', chip: { en: 'Cash' },
+        title: { en: 'Pay in cash, online' },
+        text: { en: 'Sara picks Cash and sees the outlet networks she can pay at: Fawry, OPay, Damen, Basata and Al Ahly Momken.' },
+        point: { en: 'This opens online selling to the majority who still pay in cash.' } },
+      { shot: 'pay/desktop', app: 'pay', chip: { en: 'Fawry' },
+        title: { en: 'Choose Fawry and pay' },
+        text: { en: 'She chooses Fawry, the network with an outlet on almost every street, and presses Pay.' },
+        point: { en: 'One integration gives the merchant every major cash network.' } },
+      { shot: 'pay/d-reference', app: 'pay', chip: { en: 'Reference' },
+        title: { en: 'A reference number to pay with' },
+        text: { en: 'Payiano issues a Fawry reference number with a countdown. The payment shows as Created until Sara pays at an outlet.' },
+        point: { en: 'A cash payment tracked end to end, like a card.' } },
+      { shot: 'checkout/before', app: 'portal', chip: { en: 'Checkout' },
+        title: { en: 'Meanwhile, in the portal: the checkout' },
+        text: { en: 'Mona sees Sara’s checkout as soon as it opens: status Open, EGP 950 to collect, linked to the Eid box link.' },
+        point: { en: 'Merchants see demand before the money arrives.' } },
+      { shot: 'tx/before', app: 'portal', chip: { en: 'Before' },
+        title: { en: 'Before: the payment is Created' },
+        text: { en: 'The transaction waits for the cash: EGP 950 gross, EGP 23.94 fee, EGP 926.06 net, Fawry reference attached, with an expiry time.' },
+        point: { en: 'Every payment has a clear status from the first second.' } },
+      { shot: 'pay/d-success', app: 'pay', chip: { en: 'Paid' },
+        title: { en: 'Sara pays at the outlet' },
+        text: { en: 'The checkout confirms it: payment received, amount, Fawry, the reference, the transaction number and the time.' },
+        point: { en: 'The customer gets an instant, clear receipt.' },
+        hs: [35.6, 9.2, 57.4, 30.4] },
+      { shot: 'tx/after', app: 'portal', chip: { en: 'After' },
+        title: { en: 'After: the payment Succeeded' },
+        text: { en: 'The same transaction now reads Succeeded, with the time it succeeded and the date the money becomes available, plus its refund summary.' },
+        point: { en: 'The merchant sees the result immediately.' } },
+      { shot: 'tx/list-after', app: 'portal', chip: { en: 'Transactions' },
+        title: { en: 'In the transactions list' },
+        text: { en: 'Sara’s EGP 950 payment is at the top, Succeeded, with its fee and net amount, next to every earlier sale.' },
+        point: { en: 'One ledger of truth across every channel.' } },
+      { shot: 'pay/link', app: 'pay', chip: { en: 'On a phone' },
+        title: { en: 'The same checkout on a phone' },
+        text: { en: 'Most customers open links on their phones. The checkout fits the screen, with the total up front.' },
+        point: { en: 'Designed for mobile first.' } },
+      { shot: 'pay/summary', app: 'pay', chip: { en: 'Order' },
         title: { en: 'What am I paying for?' },
         text: { en: 'The order summary shows the item, its description and the total before the customer commits.' },
-        point: { en: 'Clarity at checkout reduces disputes and abandoned payments.' }
-      },
-      {
-        shot: 'pay/card', app: 'pay',
-        chip: { en: 'Card' },
+        point: { en: 'Clarity at checkout reduces abandoned payments.' } },
+      { shot: 'pay/card', app: 'pay', chip: { en: 'Card' },
         title: { en: 'Cards, including Meeza' },
         text: { en: 'Visa, Mastercard and Meeza cards are entered in secure, PCI-compliant fields that never touch the merchant.' },
-        point: { en: 'Card data stays inside Payiano’s certified environment.' }
-      },
-      {
-        shot: 'pay/wallet', app: 'pay',
-        chip: { en: 'Wallet' },
+        point: { en: 'Card data stays inside Payiano’s certified environment.' } },
+      { shot: 'pay/wallet', app: 'pay', chip: { en: 'Wallet' },
         title: { en: 'Mobile wallets' },
-        text: { en: 'Customers can pay from their mobile wallet with a phone number and a confirmation on the phone.' },
-        point: { en: 'Wallets are the fastest-growing way to pay in Egypt.' }
-      },
-      {
-        shot: 'pay/cash', app: 'pay',
-        chip: { en: 'Cash' },
-        title: { en: 'Pay in cash, online' },
-        text: { en: 'Customers without a card or wallet pick cash and choose from Fawry, Damen, Basata, OPay or Al Ahly Momken.' },
-        point: { en: 'This opens online selling to the majority who still pay in cash.' }
-      },
-      {
-        shot: 'pay/cash-provider', app: 'pay',
-        chip: { en: 'Fawry' },
-        title: { en: 'Choose the outlet network' },
-        text: { en: 'Sara picks Fawry, the network with an outlet on almost every street, and taps Pay.' },
-        point: { en: 'One integration gives the merchant every major cash network.' }
-      },
-      {
-        shot: 'pay/reference', app: 'pay',
-        chip: { en: 'Reference' },
-        title: { en: 'A reference number to pay with' },
-        text: { en: 'Payiano issues a Fawry reference number with a clear deadline. Sara can share it or pay at any outlet.' },
-        point: { en: 'The cash payment is tracked end to end, like a card.' }
-      },
-      {
-        shot: 'pay/success', app: 'pay',
-        chip: { en: 'Paid' },
+        text: { en: 'Customers can pay from their mobile wallet with a phone number and a confirmation on the phone. Because Mona set the wallet fee to the payer, the fee is shown before paying.' },
+        point: { en: 'The merchant’s fee choice appears at checkout, transparently.' } },
+      { shot: 'pay/cash', app: 'pay', chip: { en: 'Cash' },
+        title: { en: 'Cash on a phone' },
+        text: { en: 'The same cash networks, one tap away.' },
+        point: { en: 'Every customer can pay, card or not.' } },
+      { shot: 'pay/cash-provider', app: 'pay', chip: { en: 'Fawry' },
+        title: { en: 'Pick the network' },
+        text: { en: 'Fawry is selected and the Pay button shows the exact amount.' },
+        point: { en: 'Two taps to a cash payment.' } },
+      { shot: 'pay/reference', app: 'pay', chip: { en: 'Reference' },
+        title: { en: 'Reference and deadline' },
+        text: { en: 'The reference number can be copied or shared, with a clear deadline to pay.' },
+        point: { en: 'Easy to pay at the outlet later.' } },
+      { shot: 'pay/success', app: 'pay', chip: { en: 'Paid' },
         title: { en: 'Payment received' },
-        text: { en: 'Once Sara pays at the outlet, the page confirms it: amount, method, reference and time.' },
-        point: { en: 'The merchant sees the same payment in the portal immediately.' },
-        hs: [3, 30.5, 94, 24]
-      },
-      {
-        shot: 'pay/desktop', app: 'pay',
-        chip: { en: 'On desktop' },
-        title: { en: 'The same checkout on a computer' },
-        text: { en: 'On a laptop the checkout spreads out: order on the left, payment methods on the right, the brand colours throughout.' },
-        point: { en: 'One checkout, designed for every screen.' }
-      }
+        text: { en: 'Once paid, the phone shows the confirmation: amount, method, reference and time.' },
+        point: { en: 'The same payment appears in the portal at once.' },
+        hs: [3, 30.5, 94, 24] }
     ]
   },
 
@@ -292,302 +411,265 @@ window.FLOWS = [
     id: 'invoices',
     name: { en: 'Invoices' },
     intro: {
-      kicker: { en: 'Flow 5 · Customers & invoices' },
-      title: { en: 'Selling to cafés: customers and invoices' },
-      lead: { en: 'Nile Roastery also supplies beans to cafés every month. Mona keeps her wholesale customers in Payiano and sends them invoices they can pay online.' },
+      kicker: { en: 'Flow 8 · Invoices' },
+      title: { en: 'Bill the cafés, get paid online' },
+      lead: { en: 'Youssef’s café orders espresso beans and cups. Mona drafts an invoice, corrects a quantity, issues it, and Youssef opens a branded page to pay it.' },
       point: { en: 'Business-to-business payments are a larger and stickier market than one-off sales.' }
     },
     steps: [
-      {
-        shot: 'customers/create', app: 'portal',
-        chip: { en: 'New customer' },
-        title: { en: 'Add a customer' },
-        text: { en: 'Name, email, phone, address and tax details, saved once and reused on every invoice and link.' },
-        point: { en: 'A lightweight CRM built into the payment flow.' }
-      },
-      {
-        shot: 'customers/list', app: 'portal',
-        chip: { en: 'Customers' },
-        title: { en: 'The customer book' },
-        text: { en: 'Every customer in one searchable list.' },
-        point: { en: 'Merchants know who pays them, and how often.' }
-      },
-      {
-        shot: 'customers/detail', app: 'portal',
-        chip: { en: 'Profile' },
-        title: { en: 'One customer, full history' },
-        text: { en: 'Omar Khaled, owner of Beanstalk Café: contact details, notes, tags and default billing and shipping addresses.' },
-        point: { en: 'The data merchants need for follow-ups and credit decisions.' }
-      },
-      {
-        shot: 'customers/tag-create', app: 'portal',
-        chip: { en: 'Tags' },
-        title: { en: 'Group customers with tags' },
-        text: { en: 'Tags such as “Wholesale cafés” group customers for filtering, reporting and campaigns.' },
-        point: { en: 'Segmentation without a separate tool.' }
-      },
-      {
-        shot: 'invoices/create-items', app: 'portal',
-        chip: { en: 'Invoice' },
+      { shot: 'inv/list-before', app: 'portal', chip: { en: 'Invoices' },
+        title: { en: 'The invoices so far' },
+        text: { en: 'Each invoice with its number, status, customer, total and due date. Youssef has none yet.' },
+        point: { en: 'Receivables at a glance.' } },
+      { shot: 'inv/create', app: 'portal', chip: { en: 'New invoice' },
         title: { en: 'Build an invoice' },
-        text: { en: 'Pick the customer, add line items with quantities and prices, and Payiano adds tax and totals.' },
-        point: { en: 'Professional invoices in a minute.' }
-      },
-      {
-        shot: 'invoices/create-submit', app: 'portal',
-        chip: { en: 'Issue' },
-        title: { en: 'Issue and send' },
-        text: { en: 'Due date, notes and terms, then one click issues the invoice with its own payment page.' },
-        point: { en: 'Every invoice is payable online, the same day.' }
-      },
-      {
-        shot: 'invoices/detail', app: 'portal',
-        chip: { en: 'Invoice page' },
-        title: { en: 'The invoice in the portal' },
-        text: { en: 'Status, items, totals and the payment link for the customer, with a PDF to download.' },
-        point: { en: 'Billing and collection in the same product.' }
-      },
-      {
-        shot: 'pay/invoice', app: 'pay',
-        chip: { en: 'Customer view' },
-        title: { en: 'The café pays the invoice online' },
-        text: { en: 'The café opens the invoice on its phone, in Nile Roastery’s colours, and pays by card, wallet or cash.' },
-        point: { en: 'Invoices get paid faster when paying is one tap away.' }
-      },
-      {
-        shot: 'pay/invoice-summary', app: 'pay',
-        chip: { en: 'Line items' },
+        text: { en: 'Mona picks Youssef from the customer book and adds the lines: four 5 kg bags of espresso blend and two boxes of paper cups, with a memo for the delivery.' },
+        point: { en: 'Professional invoices in a minute.' } },
+      { shot: 'inv/draft', app: 'portal', chip: { en: 'Draft' },
+        title: { en: 'Saved as a draft' },
+        text: { en: 'INV-000006 is a draft: it can still change before the customer sees it.' },
+        point: { en: 'Nothing goes out until the merchant is ready.' } },
+      { shot: 'inv/edit', app: 'portal', chip: { en: 'Edit' },
+        title: { en: 'Change a quantity' },
+        text: { en: 'Youssef calls to add one more bag, so Mona changes the espresso quantity from 4 to 5.' },
+        point: { en: 'Drafts are fully editable: items, tax, discounts and dates.' } },
+      { shot: 'inv/updated', app: 'portal', chip: { en: 'Updated' },
+        title: { en: 'Totals recalculated' },
+        text: { en: 'Five bags at EGP 2,250 plus the cups: the total is now EGP 13,050.' },
+        point: { en: 'Payiano does the arithmetic, line by line.' } },
+      { shot: 'inv/open', app: 'portal', chip: { en: 'Issued' },
+        title: { en: 'Issued: the invoice is Open' },
+        text: { en: 'Mona issues the invoice. It is now Open, with a payment page and a PDF for the customer.' },
+        point: { en: 'Every invoice is payable online the same day.' } },
+      { shot: 'pay/d-invoice', app: 'pay', chip: { en: 'Customer view' },
+        title: { en: 'Youssef opens the invoice' },
+        text: { en: 'A branded page lists every line and the total, with card, wallet and cash to pay.' },
+        point: { en: 'Invoices get paid faster when paying is one click away.' } },
+      { shot: 'pay/invoice', app: 'pay', chip: { en: 'On a phone' },
+        title: { en: 'Or on his phone' },
+        text: { en: 'The same invoice, in Nile Roastery’s colours, ready to pay from a phone.' },
+        point: { en: 'The café pays from wherever it is.' } },
+      { shot: 'pay/invoice-summary', app: 'pay', chip: { en: 'Line items' },
         title: { en: 'Every line, every tax' },
         text: { en: 'The summary lists each item, quantity, subtotal and tax, exactly as issued.' },
-        point: { en: 'Transparent invoices build trust with business customers.' }
-      },
-      {
-        shot: 'invoices/list', app: 'portal',
-        chip: { en: 'Invoices' },
-        title: { en: 'All invoices, tracked' },
-        text: { en: 'The list shows every invoice with its customer, amount, due date and status.' },
-        point: { en: 'Receivables at a glance.' }
-      },
-      {
-        shot: 'invoices/defaults', app: 'portal',
-        chip: { en: 'Defaults' },
-        title: { en: 'Invoice defaults' },
-        text: { en: 'The number prefix, days until due and automatic payment reminders before and after the due date are set once for the whole workspace.' },
-        point: { en: 'Automatic reminders get invoices paid on time.' }
-      }
+        point: { en: 'Transparent invoices build trust with business customers.' } },
+      { shot: 'inv/list-after', app: 'portal', chip: { en: 'List after' },
+        title: { en: 'Tracked in the list' },
+        text: { en: 'INV-000006 sits at the top, Open, EGP 13,050, due in January.' },
+        point: { en: 'Billing and collection in one product.' } },
+      { shot: 'invoices/defaults', app: 'portal', chip: { en: 'Reminders' },
+        title: { en: 'Automatic reminders' },
+        text: { en: 'The number prefix, days until due and payment reminders before and after the due date are set once for the whole workspace.' },
+        point: { en: 'Automatic reminders get invoices paid on time.' } }
     ]
   },
 
   {
-    id: 'payments',
-    name: { en: 'Payments' },
+    id: 'refunds',
+    name: { en: 'Transactions & refunds' }, tab: { en: 'Refunds' },
     intro: {
-      kicker: { en: 'Flow 6 · Payments' },
-      title: { en: 'Every payment, traced end to end' },
-      lead: { en: 'Back in the portal, Mona sees Sara’s cash payment and the cafés’ invoice payments arrive, each with its fees and full history.' },
-      point: { en: 'Merchants trust a platform that shows them exactly where every pound is.' }
+      kicker: { en: 'Flow 9 · Transactions & refunds' },
+      title: { en: 'Every payment traced, every refund controlled' },
+      lead: { en: 'Mona opens a payment to see its fees, the ledger charges behind it and how it can be refunded.' },
+      point: { en: 'Merchants trust a platform that shows exactly where every pound is.' }
     },
     steps: [
-      {
-        shot: 'transactions/list', app: 'portal',
-        chip: { en: 'Transactions' },
-        title: { en: 'All transactions' },
-        text: { en: 'Every payment across links, invoices and checkouts, with method, amount, status and date, filterable and exportable.' },
-        point: { en: 'One ledger of truth for all channels.' }
-      },
-      {
-        shot: 'transactions/detail', app: 'portal',
-        chip: { en: 'Details' },
+      { shot: 'transactions/detail', app: 'portal', chip: { en: 'Payment' },
         title: { en: 'One payment, every detail' },
-        text: { en: 'The gift-box payment: EGP 1,250 gross, the fee and the net, Fawry as the provider, its reference number and refund status.' },
-        point: { en: 'Support questions are answered from one screen.' }
-      },
-      {
-        shot: 'transactions/fees', app: 'portal',
-        chip: { en: 'Fees' },
+        text: { en: 'Gross, fee and net, the provider and its reference, the payer’s side of the amounts, and the refund status.' },
+        point: { en: 'Support questions answered from one screen.' } },
+      { shot: 'transactions/fees', app: 'portal', chip: { en: 'Fee charges' },
         title: { en: 'Transparent fees' },
-        text: { en: 'The fees on each payment are itemised, so the merchant knows exactly what they paid and why.' },
-        point: { en: 'No hidden charges: a key reason merchants switch.' }
-      },
-      {
-        shot: 'transactions/refund-menu', app: 'portal',
-        chip: { en: 'Refund' },
-        title: { en: 'Refunds in two clicks' },
-        text: { en: 'From the payment, the merchant can refund all or part of it, with a reason, under the right permission and a second-factor check.' },
-        point: { en: 'Refunds are controlled, audited and never exceed what was paid.' }
-      },
-      {
-        shot: 'transactions/intents', app: 'portal',
-        chip: { en: 'Intents' },
+        text: { en: 'The fee charges tab itemises what Payiano charged on this payment and why.' },
+        point: { en: 'No hidden charges.' } },
+      { shot: 'tx/after', app: 'portal', chip: { en: 'Refund summary' },
+        title: { en: 'How much can be refunded, and how' },
+        text: { en: 'Each payment keeps a refund summary: refundable, refunded and pending amounts. Card payments go back to the card; cash payments are refunded through a secure claim link the customer opens.' },
+        point: { en: 'A refund can never exceed what was paid.' },
+        hs: [18.19, 72.37, 53.19, 21.63] },
+      { shot: 'transactions/refund-menu', app: 'portal', chip: { en: 'Refund' },
+        title: { en: 'Refunds from the payment' },
+        text: { en: 'The Refund action sits on the payment. A refund needs the refund permission and an authenticator-app check, every time.' },
+        point: { en: 'Money out is always controlled and audited.' } },
+      { shot: 'transactions/intents', app: 'portal', chip: { en: 'Intents' },
         title: { en: 'Payment intents for developers' },
-        text: { en: 'Developers who build their own checkout create payment intents through the API and follow them here.' },
-        point: { en: 'The same engine serves no-code merchants and engineering teams.' }
-      }
-    ]
-  },
-
-  {
-    id: 'balance',
-    name: { en: 'Balance' },
-    intro: {
-      kicker: { en: 'Flow 7 · Balance & ledger' },
-      title: { en: 'A real double-entry ledger behind every pound' },
-      lead: { en: 'Every payment, fee, refund and payout is posted to a double-entry ledger. Mona sees what is pending, what is available and why.' },
-      point: { en: 'Bank-grade accounting is what makes a payment platform safe to scale.' }
-    },
-    steps: [
-      {
-        shot: 'ledger/balance', app: 'portal',
-        chip: { en: 'Balance' },
-        title: { en: 'Pending and available balance' },
-        text: { en: 'Money moves from pending to available as payments settle, and the balance shows both.' },
-        point: { en: 'Merchants always know what they can withdraw.' }
-      },
-      {
-        shot: 'ledger/accounts', app: 'portal',
-        chip: { en: 'Accounts' },
-        title: { en: 'Ledger accounts' },
-        text: { en: 'Each workspace has its own accounts for pending funds, available funds, holds and fees.' },
-        point: { en: 'Clean separation of funds, ready for audit.' }
-      },
-      {
-        shot: 'ledger/entries', app: 'portal',
-        chip: { en: 'Entries' },
-        title: { en: 'Every entry, line by line' },
-        text: { en: 'Each payment posts balanced debit and credit entries, linked back to the transaction that caused them.' },
-        point: { en: 'Reconciliation is built in, not bolted on.' }
-      },
-      {
-        shot: 'ledger/fees', app: 'portal',
-        chip: { en: 'Fee charges' },
-        title: { en: 'Fee charges' },
-        text: { en: 'Payiano’s fees are recorded as charges of their own, so revenue and merchant costs reconcile to the piastre.' },
-        point: { en: 'Our revenue is as auditable as the merchant’s.' }
-      }
+        text: { en: 'Each checkout runs on a payment intent. Developers who build their own checkout create intents through the API and follow them here.' },
+        point: { en: 'The same engine serves no-code merchants and engineering teams.' } }
     ]
   },
 
   {
     id: 'payouts',
-    name: { en: 'Payouts' },
+    name: { en: 'Payouts & balance' }, tab: { en: 'Payouts' },
     intro: {
-      kicker: { en: 'Flow 8 · Payouts' },
-      title: { en: 'Pay suppliers straight from the balance' },
-      lead: { en: 'Nile Roastery buys green coffee from an importer every month. Mona registers the supplier’s bank account and pays them from her Payiano balance, under an approval policy.' },
+      kicker: { en: 'Flow 10 · Payouts & balance' },
+      title: { en: 'From balance to supplier, under control' },
+      lead: { en: 'Every payment lands in a double-entry ledger. Mona checks her balance, registers a new supplier, and pays suppliers from her balance under an approval policy.' },
       point: { en: 'Money in and money out on one platform keeps merchants with us.' }
     },
     steps: [
-      {
-        shot: 'payouts/beneficiary-create', app: 'portal',
-        chip: { en: 'Beneficiary' },
-        title: { en: 'Register a beneficiary' },
-        text: { en: 'A bank account (IBAN) or a Meeza wallet, for the workspace itself or for someone it pays, such as a supplier.' },
-        point: { en: 'Bank and wallet payouts across Egypt.' }
-      },
-      {
-        shot: 'payouts/beneficiaries', app: 'portal',
-        chip: { en: 'Beneficiaries' },
-        title: { en: 'Trusted payees' },
-        text: { en: 'Every beneficiary with its destination and status. New ones go through a confirmation and waiting period before they can receive money.' },
-        point: { en: 'A cooling-off period protects merchants from account takeover fraud.' }
-      },
-      {
-        shot: 'payouts/beneficiary-detail', app: 'portal',
-        chip: { en: 'Details' },
-        title: { en: 'Beneficiary details' },
-        text: { en: 'The destination, verification status and every payout made to it.' },
-        point: { en: 'A full audit trail for each recipient.' }
-      },
-      {
-        shot: 'payouts/approval-policy', app: 'portal',
-        chip: { en: 'Approvals' },
+      { shot: 'ledger/balance', app: 'portal', chip: { en: 'Balance' },
+        title: { en: 'Pending and available balance' },
+        text: { en: 'Money moves from pending to available as payments settle. Reserved and held amounts are shown apart, so the merchant always knows what it can pay out.' },
+        point: { en: 'A balance merchants can trust.' } },
+      { shot: 'benef/list-before', app: 'portal', chip: { en: 'Beneficiaries' },
+        title: { en: 'Trusted payees today' },
+        text: { en: 'The suppliers Nile Roastery already pays, each confirmed and past its waiting period.' },
+        point: { en: 'Payouts only go to known, confirmed destinations.' } },
+      { shot: 'benef/create', app: 'portal', chip: { en: 'New supplier' },
+        title: { en: 'Register a new supplier' },
+        text: { en: 'Cairo Cups and Lids: holder name, bank and IBAN, usage and a reference.' },
+        point: { en: 'Bank and wallet payouts across Egypt.' } },
+      { shot: 'benef/detail', app: 'portal', chip: { en: 'Confirmation' },
+        title: { en: 'Awaiting confirmation' },
+        text: { en: 'A new beneficiary needs confirmation by another member, then a waiting period, before it can receive money.' },
+        point: { en: 'This protects merchants from account-takeover fraud.' } },
+      { shot: 'benef/edit', app: 'portal', chip: { en: 'Edit' },
+        title: { en: 'Keep notes on the payee' },
+        text: { en: 'Mona notes that the supplier is paid on the first of every month. The bank details themselves cannot be changed silently.' },
+        point: { en: 'Destinations are protected; notes stay flexible.' } },
+      { shot: 'benef/updated', app: 'portal', chip: { en: 'Updated' },
+        title: { en: 'Saved' },
+        text: { en: 'The beneficiary shows the new description, still awaiting confirmation.' },
+        point: { en: 'Every change is recorded.' } },
+      { shot: 'benef/list-after', app: 'portal', chip: { en: 'List after' },
+        title: { en: 'One more payee, flagged' },
+        text: { en: 'Cairo Cups and Lids joins the list as Awaiting confirmation, counted in its own tab.' },
+        point: { en: 'Nothing is paid until it is confirmed.' } },
+      { shot: 'payouts/approval-policy', app: 'portal', chip: { en: 'Approvals' },
         title: { en: 'Approval policy' },
         text: { en: 'For each kind of payout, the owner sets the amount above which a second member must approve it.' },
-        point: { en: 'The four-eyes control finance teams require.' }
-      },
-      {
-        shot: 'payouts/create', app: 'portal',
-        chip: { en: 'Send payout' },
+        point: { en: 'The four-eyes control finance teams require.' } },
+      { shot: 'payouts/create', app: 'portal', chip: { en: 'Send payout' },
         title: { en: 'Send a payout' },
-        text: { en: 'Choose a registered beneficiary, enter the amount and a reference. Payiano reserves the funds first, so the balance can never go negative.' },
-        point: { en: 'Fast payouts are the moment merchants feel the platform working for them.' }
-      }
+        text: { en: 'Choose a confirmed beneficiary, enter the amount and a reference. Payiano reserves the funds first, so the balance can never go negative.' },
+        point: { en: 'Fast payouts are when merchants feel the platform working for them.' } },
+      { shot: 'ledger/accounts', app: 'portal', chip: { en: 'Accounts' },
+        title: { en: 'Ledger accounts' },
+        text: { en: 'Each workspace has its own accounts for pending funds, available funds, holds and fees.' },
+        point: { en: 'Clean separation of funds, ready for audit.' } },
+      { shot: 'ledger/entries', app: 'portal', chip: { en: 'Entries' },
+        title: { en: 'Every entry, line by line' },
+        text: { en: 'Each payment posts balanced debit and credit entries, linked back to the transaction that caused them.' },
+        point: { en: 'Reconciliation is built in, not bolted on.' } },
+      { shot: 'ledger/fees', app: 'portal', chip: { en: 'Fee charges' },
+        title: { en: 'Payiano’s fees, recorded' },
+        text: { en: 'Fees are recorded as charges of their own, so revenue and merchant costs reconcile to the piastre.' },
+        point: { en: 'Our revenue is as auditable as the merchant’s.' } }
     ]
   },
 
   {
-    id: 'growth',
-    name: { en: 'Growth' },
+    id: 'promotions',
+    name: { en: 'Promotions' },
     intro: {
-      kicker: { en: 'Flow 9 · Growth tools' },
+      kicker: { en: 'Flow 11 · Coupons & short links' },
       title: { en: 'Tools that help merchants sell more' },
-      lead: { en: 'Payiano does more than take payments. Mona runs a Ramadan discount, shares short branded links, and brings partner cafés onto Payiano through Connect.' },
+      lead: { en: 'For Eid, Mona adds a 10% coupon and a short, trackable link for her Instagram bio.' },
       point: { en: 'Growth tools turn a payment provider into the merchant’s business platform.' }
     },
     steps: [
-      {
-        shot: 'growth/coupon-create', app: 'portal',
-        chip: { en: 'Coupon' },
-        title: { en: 'Create a coupon' },
-        text: { en: 'A percentage or fixed discount with start and end dates, usage limits and the links it applies to.' },
-        point: { en: 'Promotions without a separate marketing tool.' }
-      },
-      {
-        shot: 'growth/coupon-detail', app: 'portal',
-        chip: { en: 'Coupon page' },
-        title: { en: '“Ramadan 15% off” is live' },
-        text: { en: 'The coupon’s page shows its terms, codes and every redemption.' },
-        point: { en: 'Merchants measure what each promotion earns.' }
-      },
-      {
-        shot: 'growth/coupons', app: 'portal',
-        chip: { en: 'Coupons' },
-        title: { en: 'All promotions' },
-        text: { en: 'Every coupon with its discount, period and status.' },
-        point: { en: 'Seasonal campaigns, managed in one place.' }
-      },
-      {
-        shot: 'growth/short-create', app: 'portal',
-        chip: { en: 'Short link' },
-        title: { en: 'Short, branded links' },
-        text: { en: 'Any long address becomes a short link with a readable code, such as “ramadan-box”.' },
-        point: { en: 'Short links fit in a tweet, an SMS or a printed flyer.' }
-      },
-      {
-        shot: 'growth/short-detail', app: 'portal',
-        chip: { en: 'Clicks' },
-        title: { en: 'Track every visit' },
-        text: { en: 'The short link’s page shows its code, status, visits, limits and a risk score.' },
-        point: { en: 'Merchants see which channel brings customers.' }
-      },
-      {
-        shot: 'growth/short-list', app: 'portal',
-        chip: { en: 'Links' },
-        title: { en: 'All short links' },
-        text: { en: 'Every short link with its code, target and clicks.' },
-        point: { en: 'Marketing links and payment links, side by side.' }
-      },
-      {
-        shot: 'growth/connect-create', app: 'portal',
-        chip: { en: 'Connect' },
-        title: { en: 'Connect: become a platform' },
-        text: { en: 'Nile Roastery requests a program to onboard partner cafés as sellers and take a 5% commission on each of their payments.' },
-        point: { en: 'Marketplaces and platforms bring many merchants at once.' }
-      },
-      {
-        shot: 'growth/connect-detail', app: 'portal',
-        chip: { en: 'Program' },
+      { shot: 'coupon/list-before', app: 'portal', chip: { en: 'Coupons' },
+        title: { en: 'The coupons running today' },
+        text: { en: 'One campaign so far: Ramadan 15% off.' },
+        point: { en: 'Seasonal campaigns, managed in one place.' } },
+      { shot: 'coupon/create', app: 'portal', chip: { en: 'New coupon' },
+        title: { en: 'Create the Eid coupon' },
+        text: { en: '10% off with a code, capped at EGP 200 per order, one use per customer, on every payment link, starting tomorrow.' },
+        point: { en: 'Promotions without a separate marketing tool.' } },
+      { shot: 'coupon/detail', app: 'portal', chip: { en: 'Coupon page' },
+        title: { en: '“Eid 10% off” is live' },
+        text: { en: 'The coupon page shows the discount, where it applies, who may use it, its limits, what it has spent and its schedule.' },
+        point: { en: 'Merchants measure what each promotion earns.' } },
+      { shot: 'coupon/edit', app: 'portal', chip: { en: 'Edit' },
+        title: { en: 'Adjust the terms' },
+        text: { en: 'Mona adds that the offer ends on the third day of Eid.' },
+        point: { en: 'Campaigns adapt as they run.' } },
+      { shot: 'coupon/updated', app: 'portal', chip: { en: 'Updated' },
+        title: { en: 'Saved' },
+        text: { en: 'The coupon shows the new description.' },
+        point: { en: 'One click, live for every customer.' } },
+      { shot: 'coupon/list-after', app: 'portal', chip: { en: 'List after' },
+        title: { en: 'Two campaigns side by side' },
+        text: { en: 'Eid 10% off and Ramadan 15% off, with discount, method, redemptions and dates.' },
+        point: { en: 'A clear view of every promotion.' } },
+      { shot: 'short/list-before', app: 'portal', chip: { en: 'Short links' },
+        title: { en: 'Short links today' },
+        text: { en: 'Short addresses Mona already uses, with their target, usage and origin.' },
+        point: { en: 'Marketing links and payment links in one place.' } },
+      { shot: 'short/create', app: 'portal', chip: { en: 'New short link' },
+        title: { en: 'A short link for Instagram' },
+        text: { en: 'The Eid box page becomes /eid-box, with optional visit limits, expiry, password and redirect type.' },
+        point: { en: 'Short links fit a bio, an SMS or a printed flyer.' } },
+      { shot: 'short/detail', app: 'portal', chip: { en: 'Link page' },
+        title: { en: 'Tracked from the first visit' },
+        text: { en: 'The link page shows its code, target, status, access rules, usage and a risk score.' },
+        point: { en: 'Merchants see which channel brings customers.' } },
+      { shot: 'short/edit', app: 'portal', chip: { en: 'Edit' },
+        title: { en: 'Tag the traffic' },
+        text: { en: 'Mona adds a campaign tag to the target address to measure Instagram visits on her shop.' },
+        point: { en: 'Change the destination without reprinting the link.' } },
+      { shot: 'short/updated', app: 'portal', chip: { en: 'Updated' },
+        title: { en: 'Same short link, new target' },
+        text: { en: 'The short address stays the same; the target now carries the campaign tag.' },
+        point: { en: 'Links already shared keep working.' } },
+      { shot: 'short/list-after', app: 'portal', chip: { en: 'List after' },
+        title: { en: 'Ready to share' },
+        text: { en: 'The eid-box link is at the top of the list, active.' },
+        point: { en: 'From idea to campaign in minutes.' } }
+    ]
+  },
+
+  {
+    id: 'partners',
+    name: { en: 'Connect & referrals' }, tab: { en: 'Connect' },
+    intro: {
+      kicker: { en: 'Flow 12 · Connect & referrals' },
+      title: { en: 'Merchants that bring more merchants' },
+      lead: { en: 'Nile Roastery sells beans to independent cafés. Through Connect it onboards them as sellers and earns a commission on their sales, and through referrals it brings other businesses to Payiano.' },
+      point: { en: 'Platforms and referrers bring many merchants at once, at a low acquisition cost.' }
+    },
+    steps: [
+      { shot: 'growth/connect-create', app: 'portal', chip: { en: 'Request' },
+        title: { en: 'Request a Connect program' },
+        text: { en: 'Nile Roastery asks to onboard partner cafés as sellers, with the capabilities, seller types, countries and a 5% commission.' },
+        point: { en: 'Any merchant can become a platform.' } },
+      { shot: 'conn/programs', app: 'portal', chip: { en: 'Programs' },
         title: { en: 'The program is approved' },
-        text: { en: 'The program’s capabilities, seller types, countries, commission and hold terms, with tabs for its sellers and onboarding links.' },
-        point: { en: 'Each partner brings their own customers to Payiano.' }
-      },
-      {
-        shot: 'growth/referral', app: 'portal',
-        chip: { en: 'Referrals' },
-        title: { en: 'Referral program' },
-        text: { en: 'A merchant asks to join the referral program with one click; once the platform sets the terms, it shares referral codes with other businesses and follows their sign-ups.' },
-        point: { en: 'Merchants become a distribution channel.' }
-      }
+        text: { en: '“Nile Roastery cafe partners” is approved: two capabilities, 5% of each payment, settled immediately.' },
+        point: { en: 'Payiano reviews every program before it goes live.' } },
+      { shot: 'conn/program', app: 'portal', chip: { en: 'Program' },
+        title: { en: 'Terms everyone can see' },
+        text: { en: 'Capabilities, seller types, countries, commission and hold terms, with tabs for sellers, onboarding links and holds.' },
+        point: { en: 'Transparent terms make partners sign up faster.' } },
+      { shot: 'conn/links-before', app: 'portal', chip: { en: 'Links before' },
+        title: { en: 'No sellers invited yet' },
+        text: { en: 'The program has not sent any onboarding link so far.' },
+        point: { en: 'Everything starts from an invitation.' } },
+      { shot: 'conn/invite', app: 'portal', chip: { en: 'Invite' },
+        title: { en: 'Invite a café as a seller' },
+        text: { en: 'Mona invites Zamalek Corner Café: her own reference for the café, its trade name and address.' },
+        point: { en: 'Onboarding partners takes one form.' } },
+      { shot: 'conn/invite-done', app: 'portal', chip: { en: 'Link' },
+        title: { en: 'A secure onboarding link' },
+        text: { en: 'Payiano creates a one-time link for the café, shown once and valid for a limited time.' },
+        point: { en: 'Secure by default: the link cannot be shown again.' } },
+      { shot: 'conn/links-after', app: 'portal', chip: { en: 'Links after' },
+        title: { en: 'The invitation is tracked' },
+        text: { en: 'CAFE-ZAMALEK-01 appears as an open onboarding link with its expiry.' },
+        point: { en: 'Each partner brings its own customers to Payiano.' } },
+      { shot: 'ref/before', app: 'portal', chip: { en: 'Referrals' },
+        title: { en: 'Become a referrer' },
+        text: { en: 'The workspace is not a referrer yet. One request starts it; the platform sets the terms when it grants it.' },
+        point: { en: 'Merchants become a distribution channel.' } },
+      { shot: 'ref/request', app: 'portal', chip: { en: 'Request' },
+        title: { en: 'Ask to join' },
+        text: { en: 'Mona explains that she supplies more than 40 cafés and hotels, many of them still cash-only.' },
+        point: { en: 'The best salespeople are happy merchants.' } },
+      { shot: 'ref/after', app: 'portal', chip: { en: 'Requested' },
+        title: { en: 'Request sent' },
+        text: { en: 'The referral overview shows the request as Requested, waiting for the platform’s terms, with sections ready for earnings and referrals.' },
+        point: { en: 'Referral growth, built into the product.' } }
     ]
   },
 
@@ -595,69 +677,61 @@ window.FLOWS = [
     id: 'developers',
     name: { en: 'Developers' },
     intro: {
-      kicker: { en: 'Flow 10 · Developers' },
+      kicker: { en: 'Flow 13 · Developers' },
       title: { en: 'Everything above is also an API' },
-      lead: { en: 'Nile Roastery’s online shop connects to Payiano. Its developer creates an API app, subscribes to webhooks and follows the documentation, and the merchant sees the same payments in the portal.' },
+      lead: { en: 'Nile Roastery’s online shop connects to Payiano. Its developer reads the docs, creates an API app, adds a webhook for the accounting system and follows every event Payiano sends.' },
       point: { en: 'Developers choose a platform with clean APIs and good docs; their companies follow.' }
     },
     steps: [
-      {
-        shot: 'developers/docs-home', app: 'developer',
-        chip: { en: 'Docs' },
+      { shot: 'developers/docs-home', app: 'developer', chip: { en: 'Docs' },
         title: { en: 'Developer documentation' },
         text: { en: 'Guides, the REST API reference, SDKs and a Pay Button plugin that opens the Payiano checkout on any web page.' },
-        point: { en: 'Integration in days, not months.' }
-      },
-      {
-        shot: 'developers/docs-api', app: 'developer',
-        chip: { en: 'API reference' },
+        point: { en: 'Integration in days, not months.' } },
+      { shot: 'developers/docs-api', app: 'developer', chip: { en: 'API reference' },
         title: { en: 'A complete API reference' },
         text: { en: 'Each endpoint, such as Create Payment Link, explains its options, permissions, errors and the webhook events it triggers, with sandbox and live addresses.' },
-        point: { en: 'The same features merchants click in the portal, available as an API.' },
-        hs: [19, 69.5, 79, 8]
-      },
-      {
-        shot: 'developers/apps-create', app: 'portal',
-        chip: { en: 'API app' },
+        point: { en: 'What merchants click in the portal, developers call by API.' },
+        hs: [19, 69.5, 79, 8] },
+      { shot: 'developers/apps-create', app: 'portal', chip: { en: 'API app' },
         title: { en: 'Create an API app' },
-        text: { en: 'The developer creates an app for the web shop with exactly the permissions it needs and the address customers return to.' },
-        point: { en: 'Scoped keys limit the damage if one ever leaks.' }
-      },
-      {
-        shot: 'developers/webhook-create', app: 'portal',
-        chip: { en: 'Webhook' },
-        title: { en: 'Subscribe to webhooks' },
-        text: { en: 'The shop’s server registers an endpoint to be told the moment a payment succeeds, a refund completes or a payout lands.' },
-        point: { en: 'Real-time events keep the merchant’s systems in sync.' }
-      },
-      {
-        shot: 'developers/webhooks', app: 'portal',
-        chip: { en: 'Endpoints' },
-        title: { en: 'Webhook endpoints' },
-        text: { en: 'Every endpoint with its address, status and the events it listens to.' },
-        point: { en: 'Self-serve integration management.' }
-      },
-      {
-        shot: 'developers/event-types', app: 'portal',
-        chip: { en: 'Event types' },
+        text: { en: 'An app for the web shop with exactly the permissions it needs and the address customers return to.' },
+        point: { en: 'Scoped keys limit the damage if one ever leaks.' } },
+      { shot: 'hook/list-before', app: 'portal', chip: { en: 'Webhooks' },
+        title: { en: 'Webhook endpoints today' },
+        text: { en: 'The shop’s order service already listens to every event.' },
+        point: { en: 'Real-time events keep systems in sync.' } },
+      { shot: 'hook/create', app: 'portal', chip: { en: 'New endpoint' },
+        title: { en: 'Add the accounting system' },
+        text: { en: 'A second endpoint, Accounting sync, with its address and the events it wants.' },
+        point: { en: 'Each system hears exactly what it needs.' } },
+      { shot: 'hook/detail', app: 'portal', chip: { en: 'Endpoint' },
+        title: { en: 'Endpoint details and health' },
+        text: { en: 'Status, events, rate limit, delivery health and custom headers. Signing secrets live in their own tab.' },
+        point: { en: 'Self-serve integration management.' } },
+      { shot: 'hook/edit', app: 'portal', chip: { en: 'Edit' },
+        title: { en: 'Protect the receiving server' },
+        text: { en: 'The developer sets a rate limit of 60 deliveries per second for the accounting system.' },
+        point: { en: 'Webhooks that never overwhelm the merchant’s systems.' } },
+      { shot: 'hook/list-after', app: 'portal', chip: { en: 'List after' },
+        title: { en: 'Two endpoints, both healthy' },
+        text: { en: 'Accounting sync and Order service, enabled and healthy.' },
+        point: { en: 'The integration grows one system at a time.' } },
+      { shot: 'developers/event-types', app: 'portal', chip: { en: 'Event types' },
         title: { en: 'A full catalogue of events' },
         text: { en: 'Payments, refunds, links, invoices, payouts and more, each documented with its payload.' },
-        point: { en: 'Developers can automate any part of the business.' }
-      },
-      {
-        shot: 'developers/events', app: 'portal',
-        chip: { en: 'Events' },
+        point: { en: 'Developers can automate any part of the business.' } },
+      { shot: 'dev/events', app: 'portal', chip: { en: 'Events' },
         title: { en: 'Every event, logged' },
-        text: { en: 'Every event Payiano sent, from payments to domains and beneficiaries, so a developer can see exactly what their server was told.' },
-        point: { en: 'Fewer support tickets, faster debugging.' }
-      },
-      {
-        shot: 'developers/verify', app: 'portal',
-        chip: { en: 'Signatures' },
+        text: { en: 'Everything that happened today is here: the checkouts, the coupon, the short link, the Connect invitation, and Sara’s payment succeeding.' },
+        point: { en: 'The portal and the API tell the same story.' } },
+      { shot: 'dev/event', app: 'portal', chip: { en: 'Payload' },
+        title: { en: 'Exactly what the server was told' },
+        text: { en: 'The payment.transaction.succeeded event for Sara’s EGP 950 payment, with its full JSON payload.' },
+        point: { en: 'Fewer support tickets, faster debugging.' } },
+      { shot: 'developers/verify', app: 'portal', chip: { en: 'Signatures' },
         title: { en: 'Verify webhook signatures' },
-        text: { en: 'A built-in tool checks that a webhook really came from Payiano, by verifying its signature.' },
-        point: { en: 'Security tooling most competitors leave to the developer.' }
-      }
+        text: { en: 'A built-in tool checks that a webhook really came from Payiano by verifying its signature.' },
+        point: { en: 'Security tooling most competitors leave to the developer.' } }
     ]
   },
 
@@ -665,54 +739,32 @@ window.FLOWS = [
     id: 'support',
     name: { en: 'Support' },
     intro: {
-      kicker: { en: 'Flow 11 · Support & settings' },
-      title: { en: 'Help and control, inside the product' },
-      lead: { en: 'When Mona needs something, she opens a ticket from the portal. She chooses which notifications she gets and finds every action one click away.' },
-      point: { en: 'In-product support and settings keep the cost of serving merchants low.' }
+      kicker: { en: 'Flow 14 · Support' },
+      title: { en: 'Help inside the product' },
+      lead: { en: 'When Mona has a question, she opens a ticket from the portal and follows the conversation there.' },
+      point: { en: 'In-product support keeps the cost of serving merchants low.' }
     },
     steps: [
-      {
-        shot: 'support/ticket-create', app: 'portal',
-        chip: { en: 'New ticket' },
-        title: { en: 'Open a support ticket' },
-        text: { en: 'A subject, a type, a description and attachments. Mona asks for Meeza wallets on her links.' },
-        point: { en: 'Support requests arrive with the right context.' }
-      },
-      {
-        shot: 'support/ticket-detail', app: 'portal',
-        chip: { en: 'Conversation' },
+      { shot: 'ticket/list-before', app: 'portal', chip: { en: 'Tickets' },
+        title: { en: 'Tickets today' },
+        text: { en: 'One earlier request, about Meeza wallets.' },
+        point: { en: 'Merchants always know where a request stands.' } },
+      { shot: 'ticket/create', app: 'portal', chip: { en: 'New ticket' },
+        title: { en: 'Ask a question' },
+        text: { en: 'Mona asks how long the waiting period is before she can pay her new supplier, with attachments if needed.' },
+        point: { en: 'Support requests arrive with the right context.' } },
+      { shot: 'ticket/detail', app: 'portal', chip: { en: 'Conversation' },
         title: { en: 'One conversation per ticket' },
-        text: { en: 'The ticket keeps the whole conversation with the support team, its status and its history.' },
-        point: { en: 'No lost emails, every answer in one place.' }
-      },
-      {
-        shot: 'support/tickets', app: 'portal',
-        chip: { en: 'Tickets' },
-        title: { en: 'All tickets' },
-        text: { en: 'Every ticket with its status and last update.' },
-        point: { en: 'Merchants always know where a request stands.' }
-      },
-      {
-        shot: 'support/preferences', app: 'portal',
-        chip: { en: 'Notifications' },
-        title: { en: 'Notification preferences' },
-        text: { en: 'Each user chooses which events reach them, by email or in the portal.' },
-        point: { en: 'The right alerts for each role, and no noise.' }
-      },
-      {
-        shot: 'support/quick-actions', app: 'portal',
-        chip: { en: 'Quick actions' },
+        text: { en: 'The ticket keeps the whole conversation, its status and the people on it.' },
+        point: { en: 'No lost emails; every answer in one place.' } },
+      { shot: 'ticket/list-after', app: 'portal', chip: { en: 'List after' },
+        title: { en: 'Tracked until solved' },
+        text: { en: 'The new ticket is at the top, status New.' },
+        point: { en: 'Transparent service builds loyalty.' } },
+      { shot: 'support/quick-actions', app: 'portal', chip: { en: 'Quick actions' },
         title: { en: 'Everything one click away' },
         text: { en: 'From anywhere in the portal, Quick Actions create a payment link, customer, ticket, beneficiary, member, role, workspace, app or webhook.' },
-        point: { en: 'Fast to learn and fast to use, every day.' }
-      },
-      {
-        shot: 'onboarding/workspace-info', app: 'portal',
-        chip: { en: 'Workspace' },
-        title: { en: 'The workspace, under control' },
-        text: { en: 'The workspace’s legal and business details stay up to date in its settings.' },
-        point: { en: 'From sign-up to daily operations, one platform runs the business.' }
-      }
+        point: { en: 'Fast to learn, fast to use every day.' } }
     ]
   },
 
@@ -723,8 +775,8 @@ window.FLOWS = [
     intro: {
       kicker: { en: 'In one platform' },
       title: { en: 'From sign-up to payout, one platform' },
-      lead: { en: 'Nile Roastery signed up on its own, branded its checkout, sold through links and invoices, collected card, wallet and cash payments, followed every pound in a double-entry ledger, paid its supplier and connected its online shop. All of it on Payiano.' },
-      point: { en: 'Merchants, their customers and their developers all work on the same platform.' }
+      lead: { en: 'Nile Roastery signed up and was verified, set up its brand and team, added customers, controlled its payment methods, sold through links and invoices, was paid in cash online, traced every payment, paid suppliers under approvals, ran promotions, brought in partners and connected its systems. All of it on Payiano.' },
+      point: { en: 'Merchants, their customers, their partners and their developers all work on the same platform.' }
     },
     steps: []
   }

@@ -91,7 +91,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   gap: 6px;
   border: 0;
   background: transparent;
-  padding: 7px 10px;
+  padding: 7px 9px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
@@ -109,6 +109,11 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .tab[aria-selected="true"] { background: var(--navy); color: #fff; }
 .tab[aria-selected="true"] .tab__n { background: var(--green-bright); color: var(--navy); }
 [data-theme="dark"] .tab[aria-selected="true"] { background: var(--blue); }
+/* Fourteen flows: on laptop widths only the active tab keeps its number, so the whole bar fits without scrolling */
+@media (max-width: 1700px) {
+  .tab { padding: 7px 8px; }
+  .tab:not([aria-selected="true"]) .tab__n { display: none; }
+}
 
 .controls { display: flex; gap: 8px; flex: none; }
 .ctl {
