@@ -250,26 +250,30 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   position: absolute;
   z-index: 2;
   padding: 0;
-  border: 2.5px solid var(--green-bright);
+  border: 3.5px solid var(--green-bright);
   border-radius: 10px;
   background: transparent;
-  box-shadow: 0 0 0 200vmax rgba(1, 0, 40, .30);
+  /* A bright ring and glow on the action; only a light veil on the rest, so the whole screen stays readable. */
+  box-shadow:
+    0 0 0 5px rgba(30, 214, 122, .32),
+    0 0 26px 8px rgba(30, 214, 122, .55),
+    0 0 0 200vmax rgba(1, 0, 40, .12);
   transition: left .45s cubic-bezier(.3,.7,.2,1), top .45s cubic-bezier(.3,.7,.2,1), width .45s cubic-bezier(.3,.7,.2,1), height .45s cubic-bezier(.3,.7,.2,1), opacity .3s;
   opacity: 0;
   pointer-events: none;
 }
 .hotspot.is-on { opacity: 1; pointer-events: auto; }
-.hotspot.no-dim { box-shadow: none; }
+.hotspot.no-dim { box-shadow: 0 0 0 5px rgba(30, 214, 122, .32), 0 0 26px 8px rgba(30, 214, 122, .55); }
 .hotspot::after {
   content: "";
-  position: absolute; inset: -3px;
-  border-radius: 12px;
-  border: 3px solid var(--green-bright);
-  animation: pulse 1.8s ease-out infinite;
+  position: absolute; inset: -4px;
+  border-radius: 13px;
+  border: 4px solid var(--green-bright);
+  animation: pulse 1.6s ease-out infinite;
 }
 @keyframes pulse {
-  0% { opacity: .9; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.18); }
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.22); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hotspot::after { animation: none; }
@@ -342,7 +346,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .story__point {
   margin: 4px 0 0;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 13px;
   background: rgba(30, 214, 122, .12);
   border: 1px solid rgba(30, 214, 122, .35);
   font-size: 14.5px; line-height: 1.5; font-weight: 600;
@@ -353,7 +357,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .navbtn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 46px; min-width: 46px; padding: 0 14px;
-  border-radius: 12px;
+  border-radius: 13px;
   border: 1px solid var(--stage-line);
   background: rgba(255, 255, 255, .08);
   color: #fff; font-weight: 700; font-size: 15px;
