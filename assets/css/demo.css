@@ -253,11 +253,10 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   border: 3.5px solid var(--green-bright);
   border-radius: 10px;
   background: transparent;
-  /* A bright ring and glow on the action; only a light veil on the rest, so the whole screen stays readable. */
+  /* A bright ring and glow on the action; the rest of the screen stays fully clear. */
   box-shadow:
     0 0 0 5px rgba(30, 214, 122, .32),
-    0 0 26px 8px rgba(30, 214, 122, .55),
-    0 0 0 200vmax rgba(1, 0, 40, .12);
+    0 0 26px 8px rgba(30, 214, 122, .55);
   transition: left .45s cubic-bezier(.3,.7,.2,1), top .45s cubic-bezier(.3,.7,.2,1), width .45s cubic-bezier(.3,.7,.2,1), height .45s cubic-bezier(.3,.7,.2,1), opacity .3s;
   opacity: 0;
   pointer-events: none;
