@@ -1,0 +1,340 @@
+/* Payiano product walkthrough player. No build step, no dependencies; works from GitHub Pages and from a local folder. */
+(function () {
+  'use strict';
+
+  var FLOWS = window.FLOWS || [];
+  var SHOTS = window.SHOTS || {};
+
+  var UI = {
+    en: {
+      fullscreen: 'Full screen', next: 'Next', start: 'Start the walkthrough', restart: 'Back to the beginning',
+      nextFlow: 'Next: ', overview: 'Overview', steps: 'steps',
+      keys: '← → or clicker to move · F full screen · Esc exit',
+      foot: 'Payiano product walkthrough · screens show demo data',
+      go: 'Press <b>→</b> or the clicker to start', lang: 'العربية'
+    },
+    ar: {
+      fullscreen: 'ملء الشاشة', next: 'التالي', start: 'ابدأ الجولة', restart: 'العودة إلى البداية',
+      nextFlow: 'التالي: ', overview: 'نظرة عامة', steps: 'خطوات',
+      keys: '← → أو جهاز التحكم للتنقل · F ملء الشاشة · Esc للخروج',
+      foot: 'جولة في منتج بايانو · الشاشات تعرض بيانات تجريبية',
+      go: 'اضغط <b>→</b> أو جهاز التحكم للبدء', lang: 'English'
+    }
+  };
+
+  var APPS = {
+    website: { en: 'payiano.com', ar: 'payiano.com', device: 'desktop' },
+    portal: { en: 'Merchant dashboard', ar: 'لوحة التاجر', device: 'desktop' },
+    pay: { en: 'Customer payment page', ar: 'صفحة الدفع للعميل', device: 'mobile' },
+    developer: { en: 'Developer portal', ar: 'بوابة المطورين', device: 'desktop' },
+    mobile: { en: 'Merchant app', ar: 'تطبيق التاجر', device: 'mobile' }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var player = $('player'), stage = $('stage'), frame = $('frame'), screen = $('screen');
+  var shots = [$('shotA'), $('shotB')], front = 0, loadToken = 0;
+  var hotspot = $('hotspot');
+
+  var state = {
+    flow: 0,
+    step: 0,
+    lang: 'en', // locked: this edition ships English, light mode only
+    theme: 'light'
+  };
+
+  function tr(v) {
+    if (v == null) return '';
+    if (typeof v === 'string') return v;
+    return v[state.lang] || v.en || '';
+  }
+  function ui(k) { return UI[state.lang][k] || UI.en[k]; }
+  function flow() { return FLOWS[state.flow]; }
+  // Step 0 of every flow is its intro card; steps 1..n are screens.
+  function stepCount(f) { return (f || flow()).steps.length + 1; }
+  function current() { return state.step === 0 ? null : flow().steps[state.step - 1]; }
+
+  // ---------- image + hotspot resolution ----------
+  function variantOrder() {
+    var l = state.lang, t = state.theme;
+    return [l + '-' + t, l + '-light', 'en-' + t, 'en-light'];
+  }
+  function resolveShot(step) {
+    var m = SHOTS[step.shot] || {};
+    var have = m.v || {};
+    var order = variantOrder();
+    for (var i = 0; i < order.length; i++) {
+      if (have[order[i]]) return { src: 'shots/' + step.shot + '.' + order[i] + '.webp', meta: m, v: have[order[i]], key: order[i] };
+    }
+    return { src: 'shots/' + step.shot + '.' + order[order.length - 1] + '.webp', meta: m, v: {}, key: 'en-light' };
+  }
+  function deviceOf(step, meta) {
+    return step.device || (meta && meta.device) || (APPS[step.app] || {}).device || 'desktop';
+  }
+
+  // ---------- layout: fit the device frame into the stage ----------
+  function fit() {
+    var step = current();
+    if (!step) return;
+    var r = resolveShot(step);
+    var w = r.meta.w || (deviceOf(step, r.meta) === 'mobile' ? 390 : 1440);
+    var h = r.meta.h || (deviceOf(step, r.meta) === 'mobile' ? 844 : 900);
+    var mobile = deviceOf(step, r.meta) === 'mobile';
+    var cs = getComputedStyle(stage);
+    var availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var extraW = mobile ? 22 : 0, extraH = mobile ? 22 : 36;
+    var ratio = w / h;
+    var sw = availW - extraW, sh = sw / ratio;
+    if (sh > availH - extraH) { sh = availH - extraH; sw = sh * ratio; }
+    sw = Math.max(sw, 120); sh = Math.max(sh, 120);
+    frame.style.width = Math.round(sw + extraW) + 'px';
+    frame.style.height = Math.round(sh + extraH) + 'px';
+  }
+
+  // ---------- render ----------
+  function renderTabs() {
+    var nav = $('tabs');
+    nav.innerHTML = '';
+    FLOWS.forEach(function (f, i) {
+      var b = document.createElement('button');
+      b.className = 'tab';
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === state.flow ? 'true' : 'false');
+      b.innerHTML = '<span class="tab__n">' + (i + 1) + '</span><span></span>';
+      b.lastChild.textContent = tr(f.name);
+      b.addEventListener('click', function () { go(i, 0); });
+      nav.appendChild(b);
+    });
+    var on = nav.children[state.flow];
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
+  function renderRail() {
+    var rail = $('rail');
+    rail.innerHTML = '';
+    var f = flow();
+    var labels = [ui('overview')].concat(f.steps.map(function (s) { return tr(s.chip || s.title); }));
+    labels.forEach(function (label, i) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip' + (i === state.step ? ' is-on' : '') + (i < state.step ? ' is-done' : '');
+      c.innerHTML = '<span class="chip__n">' + (i === 0 ? '★' : i) + '</span><span></span>';
+      c.lastChild.textContent = label;
+      c.addEventListener('click', function () { go(state.flow, i); });
+      rail.appendChild(c);
+    });
+    var on = rail.children[state.step];
+    if (on) rail.scrollTo({ left: on.offsetLeft - rail.clientWidth / 2 + on.clientWidth / 2, behavior: 'smooth' });
+  }
+
+  function renderIntro() {
+    var f = flow();
+    var it = f.intro || {};
+    var html = '<div class="intro__kicker">' + esc(tr(it.kicker) || (ui('overview') + ' · ' + f.steps.length + ' ' + ui('steps'))) + '</div>' +
+      '<h1 class="intro__title">' + esc(tr(it.title) || tr(f.name)) + '</h1>' +
+      '<p class="intro__lead">' + esc(tr(it.lead)) + '</p><ol class="intro__steps">' +
+      f.steps.map(function (s) { return '<li>' + esc(tr(s.chip || s.title)) + '</li>'; }).join('') +
+      '</ol><p class="intro__go">' + ui('go') + '</p>';
+    $('intro').innerHTML = html;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+
+  function renderStory() {
+    var f = flow(), step = current();
+    var count = state.step === 0 ? '' : state.step + ' / ' + f.steps.length;
+    $('flowName').textContent = tr(f.name);
+    $('counter').textContent = count;
+    if (!step) {
+      $('appTag').innerHTML = '<span>' + esc(ui('overview')) + '</span>';
+      $('stepTitle').textContent = tr(f.name);
+      $('stepText').textContent = tr((f.intro || {}).lead);
+      $('stepPoint').textContent = tr((f.intro || {}).point);
+    } else {
+      var app = APPS[step.app] || {};
+      $('appTag').innerHTML = '<span></span><span class="count"></span>';
+      $('appTag').firstChild.textContent = tr(app);
+      $('appTag').lastChild.textContent = count;
+      $('stepTitle').textContent = tr(step.title);
+      $('stepText').textContent = tr(step.text);
+      $('stepPoint').textContent = tr(step.point);
+    }
+    var last = state.step === stepCount() - 1;
+    var label = state.step === 0 ? ui('start') : ui('next');
+    if (last) label = state.flow < FLOWS.length - 1 ? ui('nextFlow') + tr(FLOWS[state.flow + 1].name) : ui('restart');
+    $('nextLabel').textContent = label;
+    $('prevBtn').disabled = state.flow === 0 && state.step === 0;
+    $('progressBar').style.width = (state.step / (stepCount() - 1) * 100) + '%';
+  }
+
+  function renderScreen() {
+    var step = current();
+    stage.classList.toggle('is-intro', !step);
+    if (!step) { renderIntro(); hotspot.classList.remove('is-on'); return; }
+    var r = resolveShot(step);
+    var mobile = deviceOf(step, r.meta) === 'mobile';
+    frame.classList.toggle('frame--mobile', mobile);
+    $('url').textContent = step.url || r.meta.url || '';
+    fit();
+
+    var token = ++loadToken;
+    var back = shots[1 - front];
+    var swap = function () {
+      if (token !== loadToken) return;
+      back.classList.add('is-on');
+      shots[front].classList.remove('is-on');
+      front = 1 - front;
+      placeHotspot(step, r);
+    };
+    back.alt = tr(step.title);
+    if (back.getAttribute('src') === r.src && back.complete) { swap(); }
+    else {
+      back.onload = swap;
+      back.onerror = function () { if (token === loadToken) { back.alt = 'Missing screenshot: ' + r.src; swap(); } };
+      back.src = r.src;
+    }
+  }
+
+  function placeHotspot(step, r) {
+    var hs = step.hs || (r.v && r.v.hs);
+    if (!hs || step.hs === false) { hotspot.classList.remove('is-on'); return; }
+    hotspot.style.left = hs[0] + '%';
+    hotspot.style.top = hs[1] + '%';
+    hotspot.style.width = hs[2] + '%';
+    hotspot.style.height = hs[3] + '%';
+    hotspot.classList.toggle('no-dim', step.dim === false);
+    hotspot.classList.add('is-on');
+  }
+
+  function renderChrome() {
+    root.lang = state.lang;
+    root.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    root.setAttribute('data-theme', state.theme);
+    $('langBtn').textContent = ui('lang');
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = ui(el.getAttribute('data-i18n')); });
+  }
+
+  function render() {
+    renderChrome();
+    renderTabs();
+    renderRail();
+    renderStory();
+    renderScreen();
+    var hash = '#' + flow().id + '/' + state.step;
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+    preload();
+  }
+
+  // ---------- navigation ----------
+  function go(f, s) {
+    state.flow = Math.max(0, Math.min(FLOWS.length - 1, f));
+    state.step = Math.max(0, Math.min(stepCount() - 1, s));
+    render();
+  }
+  function next() {
+    if (state.step < stepCount() - 1) return go(state.flow, state.step + 1);
+    if (state.flow < FLOWS.length - 1) return go(state.flow + 1, 0);
+    go(0, 0);
+  }
+  function prev() {
+    if (state.step > 0) return go(state.flow, state.step - 1);
+    if (state.flow > 0) return go(state.flow - 1, stepCount(FLOWS[state.flow - 1]) - 1);
+  }
+
+  var preloaded = {};
+  function preload() {
+    var list = flow().steps.slice();
+    var nf = FLOWS[state.flow + 1];
+    if (nf) list = list.concat(nf.steps.slice(0, 2));
+    list.forEach(function (s) {
+      var src = resolveShot(s).src;
+      if (!preloaded[src]) { preloaded[src] = new Image(); preloaded[src].src = src; }
+    });
+  }
+
+  // ---------- full screen ----------
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function enterFs() {
+    var fn = player.requestFullscreen || player.webkitRequestFullscreen;
+    if (fn) fn.call(player).catch && fn.call(player).catch(function () {});
+    else player.classList.add('is-fs'); // fallback: fill the window
+  }
+  function exitFs() {
+    if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    player.classList.remove('is-fs');
+  }
+  function toggleFs() { isFs() || player.classList.contains('is-fs') ? exitFs() : enterFs(); }
+  function onFsChange() {
+    player.classList.toggle('is-fs', isFs());
+    requestAnimationFrame(fit);
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  // ---------- controls ----------
+  $('nextBtn').addEventListener('click', next);
+  $('prevBtn').addEventListener('click', prev);
+  hotspot.addEventListener('click', next);
+  $('fsBtn').addEventListener('click', enterFs);
+  $('exitBtn').addEventListener('click', exitFs);
+  $('langBtn').addEventListener('click', function () { setLang(state.lang === 'en' ? 'ar' : 'en'); });
+  $('themeBtn').addEventListener('click', function () { setTheme(state.theme === 'light' ? 'dark' : 'light'); });
+
+  function setLang() { }
+  function setTheme() { }
+
+  // Presentation clickers send PageDown/PageUp (some send arrows), "b" or "." to blank, F5 / Esc to start and stop.
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (player.classList.contains('is-blank') && k !== 'F5') { player.classList.remove('is-blank'); e.preventDefault(); return; }
+    switch (k) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': case 'n': case 'N':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'p': case 'P':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); go(state.flow, 0); break;
+      case 'End': e.preventDefault(); go(state.flow, stepCount() - 1); break;
+      case 'f': case 'F': case 'F5': e.preventDefault(); toggleFs(); break;
+      case 'Escape': if (player.classList.contains('is-fs') && !isFs()) exitFs(); break;
+      case 'l': case 'L': setLang(state.lang === 'en' ? 'ar' : 'en'); break;
+      case 'd': case 'D': setTheme(state.theme === 'light' ? 'dark' : 'light'); break;
+      case 'b': case 'B': case '.': player.classList.toggle('is-blank'); break;
+      default:
+        if (/^[1-9]$/.test(k) && FLOWS[+k - 1]) go(+k - 1, 0);
+    }
+  });
+
+  // Swipe on touch screens
+  var sx = null;
+  stage.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') sx = e.clientX; });
+  stage.addEventListener('pointerup', function (e) {
+    if (sx == null) return;
+    var dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) < 50) return;
+    var forward = state.lang === 'ar' ? dx > 0 : dx < 0;
+    forward ? next() : prev();
+  });
+
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 60); });
+
+  function fromHash() {
+    var m = /^#([\w-]+)\/(\d+)$/.exec(location.hash);
+    if (!m) return false;
+    var fi = FLOWS.findIndex(function (f) { return f.id === m[1]; });
+    if (fi < 0) return false;
+    state.flow = fi;
+    state.step = Math.min(+m[2], stepCount() - 1);
+    return true;
+  }
+  window.addEventListener('hashchange', function () { if (fromHash()) render(); });
+
+  if (!FLOWS.length) { document.body.insertAdjacentHTML('beforeend', '<p style="padding:2em">No flows defined.</p>'); return; }
+  fromHash();
+  render();
+})();

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Payiano · Product walkthrough</title>
+  <link rel="icon" href="assets/brand/symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Payiano">
+      <img class="logo logo--en logo--light" src="assets/brand/logo-en-blue.svg" alt="Payiano">
+      <img class="logo logo--en logo--dark" src="assets/brand/logo-en-white.svg" alt="Payiano">
+      <img class="logo logo--ar logo--light" src="assets/brand/logo-ar-blue.svg" alt="بايانو">
+      <img class="logo logo--ar logo--dark" src="assets/brand/logo-ar-white.svg" alt="بايانو">
+    </a>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Flows"></nav>
+    <div class="controls">
+      <button class="ctl" id="langBtn" type="button" hidden title="Language (L)">العربية</button>
+      <button class="ctl ctl--icon" id="themeBtn" type="button" hidden title="Light / dark (D)" aria-label="Toggle dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      </button>
+      <button class="ctl ctl--primary" id="fsBtn" type="button" title="Full screen (F)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <span data-i18n="fullscreen">Full screen</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="player" id="player">
+    <div class="player__head">
+      <img class="player__symbol" src="assets/brand/symbol-white.svg" alt="">
+      <span class="player__flow" id="flowName"></span>
+      <span class="player__count" id="counter"></span>
+      <button class="ctl ctl--ghost player__exit" id="exitBtn" type="button" title="Exit full screen (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
+    </div>
+
+    <section class="stage" id="stage">
+      <div class="frame" id="frame">
+        <div class="frame__chrome">
+          <span class="frame__dots"><i></i><i></i><i></i></span>
+          <span class="frame__url" id="url"></span>
+        </div>
+        <div class="frame__notch"></div>
+        <div class="frame__screen" id="screen">
+          <img class="shot" id="shotA" alt="">
+          <img class="shot" id="shotB" alt="">
+          <button class="hotspot" id="hotspot" type="button" aria-label="Next step"></button>
+        </div>
+      </div>
+      <div class="intro" id="intro"></div>
+    </section>
+
+    <aside class="story" id="story">
+      <div class="story__app" id="appTag"></div>
+      <h2 class="story__title" id="stepTitle"></h2>
+      <p class="story__text" id="stepText"></p>
+      <p class="story__point" id="stepPoint"></p>
+      <div class="story__nav">
+        <button class="navbtn" id="prevBtn" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="navbtn navbtn--next" id="nextBtn" type="button">
+          <span id="nextLabel">Next</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="story__keys" data-i18n="keys">← → or clicker to move · F full screen · Esc exit</p>
+    </aside>
+
+    <nav class="rail" id="rail" aria-label="Steps"></nav>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="blank" id="blank" aria-hidden="true"></div>
+  </main>
+
+  <footer class="foot" data-i18n="foot">Payiano product walkthrough · screens show demo data</footer>
+
+  <script src="shots/manifest.js"></script>
+  <script src="assets/js/flows.js"></script>
+  <script src="assets/js/demo.js"></script>
+</body>
+</html>
