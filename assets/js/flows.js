@@ -585,7 +585,7 @@ window.FLOWS = [
         shot: 'growth/referral', app: 'portal',
         chip: { en: 'Referrals' },
         title: { en: 'Referral program' },
-        text: { en: 'Merchants can join the referral program and earn when businesses they refer start taking payments.' },
+        text: { en: 'A merchant asks to join the referral program with one click; once the platform sets the terms, it shares referral codes with other businesses and follows their sign-ups.' },
         point: { en: 'Merchants become a distribution channel.' }
       }
     ]

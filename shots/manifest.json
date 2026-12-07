@@ -348,10 +348,10 @@
   "v": {
    "en-light": {
     "hs": [
-     55.01,
-     27.41,
-     7.76,
-     3.55
+     19.91,
+     17.63,
+     77.96,
+     15.55
     ]
    }
   },
@@ -413,14 +413,14 @@
    "en-light": {
     "hs": [
      21.06,
-     11.46,
-     73.29,
-     14.89
+     11.04,
+     73.7,
+     14.35
     ]
    }
   },
   "w": 1440,
-  "h": 2700,
+  "h": 2802,
   "device": "desktop",
   "url": "my.payiano.com/workspace/payment/invoices/create"
  },
@@ -428,15 +428,15 @@
   "v": {
    "en-light": {
     "hs": [
-     85.61,
-     97.53,
+     86.02,
+     93.98,
      11.85,
-     2.15
+     2.07
     ]
    }
   },
   "w": 1440,
-  "h": 2700,
+  "h": 2802,
   "device": "desktop",
   "url": "my.payiano.com/workspace/payment/invoices/create"
  },
@@ -636,10 +636,10 @@
   "v": {
    "en-light": {
     "hs": [
-     18.56,
-     23.49,
-     133.46,
-     6.34
+     18.29,
+     23.07,
+     81.41,
+     7.18
     ]
    }
   },
@@ -1057,9 +1057,52 @@
   "device": "desktop",
   "url": "my.payiano.com/workspace/payout/transactions/create"
  },
- "support/preferences": {
+ "probe/dashboard": {
   "v": {
    "en-light": {}
+  },
+  "w": 1440,
+  "h": 1860,
+  "device": "desktop",
+  "url": "my.payiano.com/workspace"
+ },
+ "probe/dossier": {
+  "v": {
+   "en-light": {}
+  },
+  "w": 1440,
+  "h": 900,
+  "device": "desktop",
+  "url": "my.payiano.com/workspace/verification/dossier"
+ },
+ "probe/fee": {
+  "v": {
+   "en-light": {}
+  },
+  "w": 1440,
+  "h": 900,
+  "device": "desktop",
+  "url": "my.payiano.com/workspace/fee"
+ },
+ "probe/referral": {
+  "v": {
+   "en-light": {}
+  },
+  "w": 1440,
+  "h": 900,
+  "device": "desktop",
+  "url": "my.payiano.com/workspace/referral"
+ },
+ "support/preferences": {
+  "v": {
+   "en-light": {
+    "hs": [
+     18.19,
+     62.86,
+     81.39,
+     9.09
+    ]
+   }
   },
   "w": 1440,
   "h": 2375,
