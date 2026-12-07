@@ -64,9 +64,9 @@
     var have = m.v || {};
     var order = variantOrder();
     for (var i = 0; i < order.length; i++) {
-      if (have[order[i]]) return { src: 'shots/' + step.shot + '.' + order[i] + '.webp', meta: m, v: have[order[i]], key: order[i] };
+      if (have[order[i]]) return { src: 'shots/' + step.shot + '.' + order[i] + '.webp?v=' + (window.DEMO_VERSION || ''), meta: m, v: have[order[i]], key: order[i] };
     }
-    return { src: 'shots/' + step.shot + '.' + order[order.length - 1] + '.webp', meta: m, v: {}, key: 'en-light' };
+    return { src: 'shots/' + step.shot + '.' + order[order.length - 1] + '.webp?v=' + (window.DEMO_VERSION || ''), meta: m, v: {}, key: 'en-light' };
   }
   function deviceOf(step, meta) {
     return step.device || (meta && meta.device) || (APPS[step.app] || {}).device || 'desktop';
