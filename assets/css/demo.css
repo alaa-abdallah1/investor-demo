@@ -74,22 +74,26 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .tabs {
   flex: 1;
   display: flex;
-  gap: 4px;
+  gap: 0;
   overflow-x: auto;
   scrollbar-width: none;
   min-width: 0;
+  scroll-behavior: smooth;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  padding: 0 10px;
 }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   border: 0;
   background: transparent;
-  padding: 9px 14px;
+  padding: 7px 10px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
@@ -98,8 +102,8 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .tab:hover { background: var(--bg); color: var(--text); }
 .tab__n {
   display: grid; place-items: center;
-  width: 22px; height: 22px; border-radius: 50%;
-  font-size: 12px;
+  width: 19px; height: 19px; border-radius: 50%;
+  font-size: 11px;
   background: var(--line); color: var(--muted);
 }
 .tab[aria-selected="true"] { background: var(--navy); color: #fff; }
@@ -119,6 +123,8 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .ctl--icon { width: 38px; padding: 0; justify-content: center; }
 .ctl--primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 .ctl--primary:hover { background: var(--blue); border-color: var(--blue); }
+/* Below 1560px the full-screen button keeps only its icon, so all eleven flow tabs fit beside it */
+@media (max-width: 1560px) { #fsBtn { padding: 0 11px; } #fsBtn span { display: none; } .topbar { gap: 14px; } }
 [data-theme="dark"] .ctl--primary { background: var(--blue); border-color: var(--blue); }
 .i-sun { display: none; }
 [data-theme="dark"] .i-sun { display: block; }
@@ -150,7 +156,14 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   padding: 14px 24px 0;
   font-weight: 600;
 }
-.player__symbol { height: 22px; }
+.player__brand {
+  display: inline-flex; align-items: center;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 30, .35);
+}
+.player__brand img { height: 26px; display: block; }
 .player__flow { font-size: 15px; }
 .player__count { font-size: 13px; color: var(--on-stage-muted); font-variant-numeric: tabular-nums; }
 .player__exit { margin-inline-start: auto; }
@@ -248,6 +261,8 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   box-shadow: 0 30px 80px rgba(0, 0, 30, .6), 0 0 0 2px #2a2a3a;
 }
 .frame--mobile .frame__chrome { display: none; }
+/* A status-bar strip so the island never covers the page's header */
+.frame--mobile .frame__screen { border-top: 40px solid #fff; }
 .frame--mobile .frame__notch {
   display: block;
   position: absolute; z-index: 3;
